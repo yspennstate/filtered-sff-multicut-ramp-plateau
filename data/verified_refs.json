@@ -1,0 +1,266 @@
+{
+  "CipolloniErdosSchroder23": {
+    "authors": [
+      "Giorgio Cipolloni",
+      "László Erdős",
+      "Dominik Schröder"
+    ],
+    "title": "On the Spectral Form Factor for Random Matrices",
+    "arxiv": "2109.06712v2",
+    "journal_ref": null,
+    "doi": "10.1007/s00220-023-04692-y",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "Soshnikov02": {
+    "authors": [
+      "Alexander Soshnikov"
+    ],
+    "title": "Gaussian Limit for Determinantal Random Point Fields",
+    "journal": "The Annals of Probability",
+    "volume": "30",
+    "pages": "171-187",
+    "year": 2002,
+    "arxiv": "math/0006037v3",
+    "doi": "10.1214/aop/1020107764",
+    "verified_via": "Crossref DOI API + arXiv API live 2026-12-26"
+  },
+  "CotlerHunterJonesLiuYoshida17": {
+    "authors": [
+      "Jordan Cotler",
+      "Nicholas Hunter-Jones",
+      "Junyu Liu",
+      "Beni Yoshida"
+    ],
+    "title": "Chaos, Complexity, and Random Matrices",
+    "arxiv": "1706.05400v2",
+    "journal_ref": "JHEP 1711 (2017) 048",
+    "doi": "10.1007/JHEP11(2017)048",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "Prange97": {
+    "authors": [
+      "R. E. Prange"
+    ],
+    "title": "The spectral form factor is not self-averaging",
+    "arxiv": "chao-dyn/9606010v1",
+    "journal_ref": null,
+    "doi": "10.1103/PhysRevLett.78.2280",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "BreuerDuits14": {
+    "authors": [
+      "Jonathan Breuer",
+      "Maurice Duits"
+    ],
+    "title": "The Nevai condition and a local law of large numbers for orthogonal polynomial ensembles",
+    "journal": "Advances in Mathematics",
+    "volume": "265",
+    "pages": "441-484",
+    "year": 2014,
+    "arxiv": "1301.2061v2",
+    "doi": "10.1016/j.aim.2014.07.026",
+    "verified_via": "Crossref DOI API + arXiv API live 2026-12-26"
+  },
+  "BrezinHikami97": {
+    "authors": [
+      "E. Brézin",
+      "S. Hikami"
+    ],
+    "title": "Spectral form factor in a random matrix theory",
+    "arxiv": "cond-mat/9608116v1",
+    "journal_ref": null,
+    "doi": "10.1103/PhysRevE.55.4067",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "BreuerDuits17": {
+    "authors": [
+      "Jonathan Breuer",
+      "Maurice Duits"
+    ],
+    "title": "Central limit theorems for biorthogonal ensembles and asymptotics of recurrence coefficients",
+    "journal": "Journal of the American Mathematical Society",
+    "volume": "30",
+    "pages": "27-66",
+    "year": 2017,
+    "arxiv": "1309.6224v2",
+    "doi": "10.1090/jams/854",
+    "verified_via": "Crossref DOI API + arXiv API live 2026-12-26"
+  },
+  "Okuyama19": {
+    "authors": [
+      "Kazumi Okuyama"
+    ],
+    "title": "Spectral form factor and semi-circle law in the time direction",
+    "arxiv": "1811.09988v2",
+    "journal_ref": null,
+    "doi": "10.1007/JHEP02(2019)161",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "SaadShenkerStanford18": {
+    "authors": [
+      "Phil Saad",
+      "Stephen H. Shenker",
+      "Douglas Stanford"
+    ],
+    "title": "A semiclassical ramp in SYK and in gravity",
+    "arxiv": "1806.06840v2",
+    "journal_ref": null,
+    "doi": null,
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "Forrester21": {
+    "authors": [
+      "Peter J. Forrester"
+    ],
+    "title": "Differential identities for the structure function of some random matrix ensembles",
+    "arxiv": "2006.00668v2",
+    "journal_ref": null,
+    "doi": "10.1007/s10955-021-02767-5",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "DiaconisShahshahani94": {
+    "authors": [
+      "Persi Diaconis",
+      "Mehrdad Shahshahani"
+    ],
+    "title": "On the Eigenvalues of Random Matrices",
+    "journal": "Journal of Applied Probability",
+    "volume": "31",
+    "pages": "49",
+    "year": 1994,
+    "doi": "10.2307/3214948",
+    "verified_via": "Crossref DOI API live 2026-12-26"
+  },
+  "DeiftKriecherbauerMcLaughlinVenakidesZhou99": {
+    "authors": [
+      "P. Deift",
+      "T. Kriecherbauer",
+      "K. T‐R McLaughlin",
+      "S. Venakides",
+      "X. Zhou"
+    ],
+    "title": "Strong asymptotics of orthogonal polynomials with respect to exponential weights",
+    "journal": "Communications on Pure and Applied Mathematics",
+    "volume": "52",
+    "pages": "1491-1552",
+    "year": 1999,
+    "doi": "10.1002/(sici)1097-0312(199912)52:12<1491::aid-cpa2>3.0.co;2-#",
+    "verified_via": "Crossref DOI API live 2026-12-26"
+  },
+  "KuijlaarsMcLaughlin00": {
+    "authors": [
+      "A. B. J. Kuijlaars",
+      "K. T-R McLaughlin"
+    ],
+    "title": "Generic behavior of the density of states in random matrix theory and equilibrium problems in the presence of real analytic external fields",
+    "journal": "Communications on Pure and Applied Mathematics",
+    "volume": "53",
+    "pages": "736-785",
+    "year": 2000,
+    "doi": "10.1002/(sici)1097-0312(200006)53:6<736::aid-cpa2>3.0.co;2-5",
+    "verified_via": "Crossref DOI API live 2026-12-26"
+  },
+  "Simon11": {
+    "authors": [
+      "Barry Simon"
+    ],
+    "title": "Szego's Theorem and Its Descendants",
+    "journal": "",
+    "volume": null,
+    "pages": null,
+    "year": 2010,
+    "doi": "10.2307/j.ctt7t9sg",
+    "verified_via": "Crossref DOI API live 2026-12-26"
+  },
+  "Cotler17": {
+    "authors": [
+      "Jordan S. Cotler",
+      "Guy Gur-Ari",
+      "Masanori Hanada",
+      "Joseph Polchinski",
+      "Phil Saad",
+      "Stephen H. Shenker",
+      "Douglas Stanford",
+      "Alexandre Streicher",
+      "Masaki Tezuka"
+    ],
+    "title": "Black Holes and Random Matrices",
+    "journal": "Journal of High Energy Physics",
+    "year": 2017,
+    "arxiv": "1611.04650",
+    "doi": "10.1007/JHEP05(2017)118",
+    "verified_via": "arXiv abstract page live 2026-12-26"
+  },
+  "BreuerDuits15": {
+    "authors": [
+      "Jonathan Breuer",
+      "Maurice Duits"
+    ],
+    "title": "Universality of mesoscopic fluctuations for orthogonal polynomial ensembles",
+    "journal": "Communications in Mathematical Physics",
+    "year": 2016,
+    "arxiv": "1411.5205",
+    "doi": "10.1007/s00220-015-2514-6",
+    "verified_via": "arXiv abstract page live 2026-12-26"
+  },
+  "Lambert15": {
+    "authors": [
+      "Gaultier Lambert"
+    ],
+    "title": "Mesoscopic fluctuations for unitary invariant ensembles",
+    "year": 2015,
+    "arxiv": "1510.03641",
+    "verified_via": "arXiv abstract page live 2026-12-26"
+  },
+  "BonnetDavidEynard00": {
+    "authors": [
+      "Gabrielle Bonnet",
+      "Francois David",
+      "Bertrand Eynard"
+    ],
+    "title": "Breakdown of universality in multi-cut matrix models",
+    "journal": "Journal of Physics A: Mathematical and General",
+    "volume": "33",
+    "year": 2000,
+    "arxiv": "cond-mat/0003324",
+    "doi": "10.1088/0305-4470/33/38/307",
+    "verified_via": "arXiv abstract page live 2026-12-26"
+  },
+  "Neretin01": {
+    "authors": [
+      "Yurii A. Neretin"
+    ],
+    "title": "On Jordan Angles and the Triangle Inequality in Grassmann Manifolds",
+    "journal": "Geometriae Dedicata",
+    "volume": "86",
+    "pages": "81-91",
+    "year": 2001,
+    "arxiv": "math/0005059",
+    "doi": "10.1023/A:1011974705094",
+    "verified_via": "Crossref DOI API + arXiv API live 2026-12-26"
+  },
+  "AntezanaLarotondaVarela11": {
+    "authors": [
+      "Jorge Antezana",
+      "Gabriel Larotonda",
+      "Alejandro Varela"
+    ],
+    "title": "Optimal paths for symmetric actions in the unitary group",
+    "year": 2011,
+    "arxiv": "1107.2439",
+    "verified_via": "arXiv API live 2026-12-26"
+  },
+  "Hardy18": {
+    "authors": [
+      "Adrien Hardy"
+    ],
+    "title": "Polynomial Ensembles and Recurrence Coefficients",
+    "journal": "Constructive Approximation",
+    "volume": "48",
+    "pages": "137-162",
+    "year": 2018,
+    "arxiv": "1709.01287",
+    "doi": "10.1007/s00365-017-9413-3",
+    "verified_via": "Crossref DOI API + arXiv API live 2026-12-26"
+  }
+}

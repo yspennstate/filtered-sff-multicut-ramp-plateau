@@ -1,0 +1,1064 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Filtered, finite-temperature, and multi-cut spectral form factors on the ramp and plateau for orthogonal polynomial ensembles},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\RV}{\mathrm{RV}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{Filtered, finite-temperature, and multi-cut spectral form factors\\ on the ramp and plateau for orthogonal polynomial ensembles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+We establish a Hilbert-space and Jacobi-matrix theory for filtered, finite-temperature, and multi-cut spectral form factors (SFFs) of orthogonal polynomial ensembles across the ramp, transition, and plateau regimes. First, for any Jacobi matrix $J$ and bounded filter $g$, we prove the non-asymptotic variance bound $\Var\Tr(g(H)e^{itH}) \le \min(\Var\Tr g(H) + a_N\|g(J)e_{N-1}\|_2\|g(J)e_N\|_2|t|,\, \|g\|_\infty^2 N)$ and establish the sharp unfiltered universal constant $C_* = \max_{x>0}(\sin^2 x)/x = 0.72461135\ldots$. Second, we prove a functional circular complex Gaussian process limit in $C([-S,S])$ for filtered and uncut Boltzmann GUE partition functions $\Tr e^{(-\beta+it)H}$ across all $c = t/N \in [0,\infty]$. Third, for asymptotically $p$-periodic multi-cut Jacobi ensembles, a Floquet--Bloch Hellmann--Feynman current identity proves cut-phase-independent ramp universality with slope $|\Sigma|/(2\pi)$ and exact inter-band beats. Fourth, we prove exact $1/D$ time-window cooling, a unique thermal noise reversal at $\beta_* = 0.17539642\ldots$, and quantitative light-cone rates.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 60B20; Secondary 15B52, 47B36, 81Q50, 82B10.\\
+\textbf{Keywords:} spectral form factor, orthogonal polynomial ensembles, Jacobi matrices, finite-temperature partition function, multi-cut spectrum, Floquet--Bloch theory, ramp-to-plateau transition, time-window averaging, non-self-averaging, quantum chaos.
+
+\section{Introduction, model, and main results}\label{sec:intro}
+
+\subsection{Background and motivation}
+The spectral form factor (SFF) of an $N$-particle quantum Hamiltonian or random matrix $H$, together with its thermally or microcanonically filtered partition function
+\begin{equation}\label{eq:ZNg}
+Z_N(g;t) := \sum_{j=1}^N g(\lambda_j)\,e^{it\lambda_j} = \Tr\bigl(g(H)e^{itH}\bigr),
+\qquad
+Z_N(\beta,t) := \Tr\bigl(e^{(-\beta+it)H}\bigr),
+\end{equation}
+serves as a central diagnostic of long-range spectral rigidity, quantum chaos, and late-time black-hole dynamics~\cite{BrezinHikami97,Cotler17,CotlerHunterJonesLiuYoshida17,SaadShenkerStanford18}. In chaotic and random-matrix spectra, the connected variance $\Var Z_N(g;t) := \E|Z_N(g;t)-\E Z_N(g;t)|^2$ exhibits a linear \emph{ramp} for intermediate times $1\ll t\ll N$ and saturates at a finite \emph{plateau} for $t\gtrsim N$. For the Gaussian Unitary Ensemble (GUE), exact differential identities for the unfiltered connected SFF were analyzed by Br\'ezin--Hikami~\cite{BrezinHikami97} and Forrester~\cite{Forrester21}; for nonzero inverse temperature $\beta>0$, Okuyama~\cite{Okuyama19} (Eqs.~(3.9)--(3.10)) derived the time-direction semicircle slope $\partial_t g_{\mathrm{conn}} = \sinh(4\beta\sqrt{1-\tau^2})/(2\pi\beta)$ and thermal ramp slope $\sinh(4\beta)/(2\pi\beta)$ heuristically from the sine kernel. Beyond invariant ensembles, Cipolloni, Erd\H{o}s, and Schr\"oder~\cite{CipolloniErdosSchroder23} proved a central limit theorem for $H^2$ linear statistics of Wigner matrices (Theorem~2.5), established non-self-averaging $\Var\approx\text{mean}^2$ on the ramp for $t\ll N^{5/17}$ (Theorem~2.7), and conjectured the circular complex-Gaussian ramp approximation for all $t\ll N$ (Remark~2.11). Equally fundamental is Prange's phenomenon~\cite{Prange97}: at any single time $t$, the SFF is \emph{not self-averaging}, displaying order-unity exponential fluctuations that can be tamed only by averaging over a time window or disorder ensemble.
+
+On the mathematical side, determinantal point processes arising from orthogonal polynomial ensembles~\cite{DeiftKriecherbauerMcLaughlinVenakidesZhou99,KuijlaarsMcLaughlin00,Simon11} admit an exact representation in terms of a finite-rank orthogonal projection $P_N$ and a real symmetric tridiagonal Jacobi matrix $J$ on $\ell^2(\N_0)$. Soshnikov~\cite{Soshnikov02} developed the trace-norm cumulant framework (extending Diaconis--Shahshahani~\cite{DiaconisShahshahani94}), and Breuer--Duits~\cite{BreuerDuits14,BreuerDuits15,BreuerDuits17} developed the Jacobi-commutator framework for macroscopic and mesoscopic central limit theorems (see also Lambert~\cite{Lambert15} for mesoscopic fluctuations including disconnected support).
+
+To distinguish prior work from what is proved here: the thermal GUE connected SFF slope formula~\eqref{eq:Dc_law}--\eqref{eq:boltz_slope_plat} for $g_\beta(x)=e^{-\beta x}$ was derived via the sine kernel by Okuyama~\cite{Okuyama19}; Wigner ramp non-self-averaging for $t\ll N^{5/17}$ and the circular complex-Gaussian ramp conjecture are due to Cipolloni--Erd\H{o}s--Schr\"oder~\cite{CipolloniErdosSchroder23}; the determinantal cumulant and Jacobi-commutator tools rest on~\cite{Soshnikov02,BreuerDuits14,BreuerDuits15,BreuerDuits17}; and the Grassmannian principal-angle geodesic metric and Lipschitz variance bound used for the sharp unfiltered constant are due to Neretin~\cite{Neretin01}, Antezana--Larotonda--Varela~\cite{AntezanaLarotondaVarela11}, and Hardy~\cite{Hardy18}. Our contribution is to unify filtered, finite-temperature (including the unbounded Boltzmann weight $e^{-\beta x}$), and multi-cut asymptotically $p$-periodic spectral form factors across the entire ramp, transition, and plateau regimes into a single rigorous Hilbert-space framework: (i) the non-asymptotic filtered Gram-determinant variance bound (\cref{thm:linear_bound}) and exact determination of the sharp unfiltered universal constant $C_* = \kappa_* = \max_{x>0}(\sin^2 x)/x$ (\cref{thm:sharp_constant}); (ii) a rigorous functional circular complex Gaussian process proof in $C([-S,S];\C)$ across all $c\in[0,\infty]$ for filtered, uncut Boltzmann, and microcanonical GUE SFFs via the exact Glauber--Heisenberg operator identity (\cref{lem:glauber_heisenberg,thm:gue_process,cor:boltzmann_micro}); (iii) a Floquet--Bloch Hellmann--Feynman current proof of cut-phase-independent multi-cut ramp universality and inter-band beat autocorrelations (\cref{thm:multicut,cor:non_self_avg}); (iv) the exact $1/D$ time-window cooling law, flat boxcar $L^2$ optimality, and unique thermal plateau-vs.-ramp noise reversal $\beta_*$ (\cref{thm:window_cooling,rem:boxcar}); and (v) quantitative cumulant, Lieb--Robinson light-cone, and $O(t^{-1/2}+t\,\delta_N)$ rates (\cref{thm:quantitative}).
+
+The entire ramp-to-plateau phenomenology, across filtered GUE, uncut Boltzmann partition functions, and multi-cut asymptotically $p$-periodic Jacobi ensembles, follows from three elementary Hilbert-space mechanisms:
+\begin{enumerate}
+\item an exact rank-$2$ commutator Duhamel identity $[J,P_N] = a_N(|e_N\rangle\langle e_{N-1}| - |e_{N-1}\rangle\langle e_N|)$ combined with real symmetry of $|g|^2(J)$, giving a universal non-asymptotic linear upper bound (\cref{thm:linear_bound});
+\item an exact harmonic-oscillator Glauber--Heisenberg identity for GUE, $U_{-t}N_{\op}U_t - N_{\op} = (t^2/N)I + (t/\sqrt{N})P_{\mathrm{mom}}$, which yields both strong convergence of the Heisenberg projection $S_N^* R_{t_N} S_N \to \Pi_c$ and weak vanishing $S_N^* U_{\tau_N} S_N \to 0$ across all $c\in[0,\infty]$ in a few lines without Laguerre asymptotics (\cref{lem:glauber_heisenberg,thm:gue_process}); and
+\item a Floquet--Bloch Hellmann--Feynman current identity $\langle\psi_r(\phi),\partial_\phi H(\phi)\psi_r(\phi)\rangle = x_r'(\phi)$ for $p$-periodic Jacobi matrices, proving that multi-cut ramps are strictly independent of the cut phase $N\bmod p$ and carry exact inter-band beat autocorrelations (\cref{thm:multicut}).
+\end{enumerate}
+Combining these functional Gaussian process limits with Plancherel's theorem yields an exact $1/D$ cooling law for time-windowed SFFs and proves a unique thermal plateau-vs.-ramp noise reversal at $\beta_* = 0.17539642\ldots$ (\cref{thm:window_cooling}), with the flat boxcar kernel minimizing the asymptotic $L^2$ window factor by Cauchy--Schwarz (\cref{rem:boxcar}).
+
+\subsection{Orthogonal polynomial ensembles and Jacobi representation}
+\leavevmode\phantomsection\label{nt:ope}Let $\mu$ be a probability measure on $\R$ with infinite support and finite moments of all orders, and let $(p_n)_{n\ge 0}$ be the orthonormal polynomials in $L^2(\R,\mu)$ with positive leading coefficients. The \emph{$N$-particle orthogonal polynomial ensemble} associated with $\mu$ is the determinantal point process $(\lambda_1,\dots,\lambda_N)$ on $\R$ with joint density
+\begin{equation}\label{eq:ope_density}
+\frac{1}{N!}\,\det\bigl[K_N(\lambda_j,\lambda_k)\bigr]_{j,k=1}^N\,\prod_{j=1}^N d\mu(\lambda_j),
+\qquad
+K_N(x,y) := \sum_{n=0}^{N-1} p_n(x)p_n(y).
+\end{equation}
+Let $\{e_n\}_{n\ge 0}$ be the canonical orthonormal basis of $\ell^2(\N_0)$ ($\N_0:=\{0,1,2,\dots\}$), and let $\mathcal{U}:\ell^2(\N_0)\to L^2(\R,\mu)$ be the unitary map $\mathcal{U}e_n = p_n$. Under $\mathcal{U}$, multiplication by $x$ corresponds to the real symmetric tridiagonal \emph{Jacobi matrix} $J$ with coefficients $a_n>0$ ($n\ge 1$, $a_0=0$) and $b_n\in\R$ ($n\ge 0$):
+\begin{equation}\label{eq:jacobi}
+J e_n = a_n e_{n-1} + b_n e_n + a_{n+1} e_{n+1} \qquad (n\in\N_0).
+\end{equation}
+We assume throughout that $J$ is essentially self-adjoint on the finitely supported core $\mathcal{D}_0:=\operatorname{span}\{e_n:n\ge 0\}$ (which holds whenever Carleman's condition $\sum_{n=1}^\infty a_n^{-1}=\infty$ is satisfied, in particular for every bounded $J$ and for GUE where $a_n=\sqrt{n/N}$). \leavevmode\phantomsection\label{nt:PNQN}Let $P_N:=\sum_{n=0}^{N-1}|e_n\rangle\langle e_n|$ be the orthogonal projection onto $\operatorname{span}\{e_0,\dots,e_{N-1}\}$, set $Q_N:=I-P_N$, and define the unitary time-evolution group $U_t:=e^{itJ}$ and the Heisenberg-evolved projection
+\begin{equation}\label{eq:Rt}
+R_t := U_{-t}P_N U_t = e^{-itJ}P_N e^{itJ} \qquad (t\in\R).
+\end{equation}
+For any $f\in L^\infty(\mu)$ (or any $f\in L^2(\mu)$ with $f(J)P_N$ Hilbert--Schmidt), write $X_f := \sum_{j=1}^N f(\lambda_j)$, so $Z_N(g;t)=X_{g_t}$ where $g_t(x):=g(x)e^{itx}$. For GUE, we normalize the $N\times N$ Hermitian random matrix $H_N$ by $\E[(H_N)_{jk}\overline{(H_N)_{lm}}]=N^{-1}\delta_{jl}\delta_{km}$, so its eigenvalues form the orthogonal polynomial ensemble with $d\mu_N(x) = \sqrt{N/(2\pi)}\,e^{-Nx^2/2}\,dx$, Jacobi coefficients $a_n=\sqrt{n/N}$ and $b_n=0$, and limiting Wigner semicircle density
+\begin{equation}\label{eq:semicircle}
+\rho(x) := \frac{1}{2\pi}\sqrt{(4-x^2)_+}.
+\end{equation}
+
+\subsection{Main theorems}
+
+\begin{theorem}[Universal non-asymptotic linear variance bound for filtered SFFs]\label{thm:linear_bound}
+Let $(\lambda_1,\dots,\lambda_N)$ be any $N$-particle orthogonal polynomial ensemble with essentially self-adjoint Jacobi matrix $J$, and let $g\in L^\infty(\mu)$ be any bounded measurable filter (real- or complex-valued). Define the Gram determinant factor
+\begin{equation}\label{eq:Dg}
+\begin{aligned}
+\Gamma_N(g) &:= \sqrt{\|g(J)e_{N-1}\|_2^2\,\|g(J)e_N\|_2^2 - \bigl|\langle g(J)e_{N-1},\,g(J)e_N\rangle\bigr|^2}\\
+&\;\le\; \|g(J)e_{N-1}\|_2\,\|g(J)e_N\|_2 \;\le\; \|g\|_\infty^2.
+\end{aligned}
+\end{equation}
+Then for every $t\in\R$,
+\begin{equation}\label{eq:thm1}
+\Var Z_N(g;t) \;\le\; \min\Bigl(\Var X_g + a_N\,\Gamma_N(g)\,|t|,\; \sum_{n=0}^{N-1}\|g(J)e_n\|_2^2\Bigr)
+\;\le\; \min\bigl(\Var X_g + \|g\|_\infty^2 a_N|t|,\; \|g\|_\infty^2 N\bigr).
+\end{equation}
+In particular, for the unfiltered SFF ($g\equiv 1$), $\Var X_1 = 0$, $\Gamma_N(1)=1$, and $\Var Z_N(t)\le\min(a_N|t|,N)$ for every $N\ge 1$ and $t\in\R$.
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_universal_linear_bound.pdf}
+\caption{Numerical verification of \cref{thm:linear_bound}. (a)~Distribution of the ratio $\Var Z_N(g;t)/\min(\Var X_g+\|g\|_\infty^2 a_N t,\|g\|_\infty^2 N)$ across $600$ independent random Jacobi ensembles (both unfiltered $g\equiv 1$, max $0.7123$, and bounded filtered $g(x)$, max $0.4523$; all strictly below the universal ceiling $1$). (b)~Exact GUE connected variance $\Var(\Tr e^{itH})$ for $N\in\{10,20,40\}$ lying strictly below the universal envelope $\min(t,N)$.}
+\label{fig:thm1}
+\end{figure}
+
+For any sequence of times $t_N\to\infty$ with $t_N/N\to c\in[0,\infty]$, define the normalization scale
+\begin{equation}\label{eq:alphaN}
+\alpha_N := \begin{cases} t_N, & c = 0,\\ N, & c\in(0,\infty], \end{cases}
+\qquad
+G_N(g;s) := \frac{Z_N(g;t_N+s) - \E Z_N(g;t_N+s)}{\sqrt{\alpha_N}} \qquad (s\in\R),
+\end{equation}
+and the limiting spectral measure $\nu_{c,g}$ on $[-2,2]$ by
+\begin{equation}\label{eq:nucg}
+d\nu_{c,g}(x) := \begin{cases}
+\dfrac{|g(x)|^2}{2\pi}\,\1_{[-2,2]}(x)\,dx, & c=0,\\[8pt]
+|g(x)|^2\min\!\Bigl(\rho(x),\,\dfrac{c}{2\pi}\Bigr)\,dx, & c\in(0,\infty),\\[8pt]
+|g(x)|^2\rho(x)\,dx, & c=\infty,
+\end{cases}
+\qquad
+\hat{\nu}_{c,g}(s) := \int_{-2}^2 e^{isx}\,d\nu_{c,g}(x).
+\end{equation}
+
+\begin{theorem}[{Functional circular Gaussian process limit for filtered GUE across all $c\in[0,\infty]$}]\label{thm:gue_process}
+Let $H_N$ be an $N\times N$ GUE matrix, let $t_N\to\infty$ with $t_N/N\to c\in[0,\infty]$, and let $g\in C_b(\R)$ be a bounded continuous filter (assuming in addition for $c=0$ that $g\in C^2([-2-\delta,2+\delta])$ for some $\delta>0$). Then for every \leavevmode\phantomsection\label{nt:Swidth}$S>0$, as $N\to\infty$, the centered process $\bigl(G_N(g;s)\bigr)_{s\in[-S,S]}$ (indexed by the time lag \leavevmode\phantomsection\label{nt:slag}$s\in[-S,S]$) converges weakly in $C([-S,S];\C)$ to a centered, stationary, circular complex Gaussian process \leavevmode\phantomsection\label{nt:Gcg}$\bigl(G_{c,g}(s)\bigr)_{s\in[-S,S]}$ characterized by
+\begin{equation}\label{eq:thm2_cov}
+\E\bigl[G_{c,g}(s_1)\overline{G_{c,g}(s_2)}\bigr] = \hat{\nu}_{c,g}(s_1-s_2),
+\qquad
+\E\bigl[G_{c,g}(s_1)G_{c,g}(s_2)\bigr] = 0 \qquad (s_1,s_2\in[-S,S]).
+\end{equation}
+In particular, for every $c\in(0,\infty)$ the derivative of the rescaled variance obeys the filtered semicircle slope law
+\begin{equation}\label{eq:Dc_law}
+D_{c,g}(s) := \partial_c\,\hat{\nu}_{c,g}(s) = \frac{1}{2\pi}\int_{-\sqrt{(4-c^2)_+}}^{\sqrt{(4-c^2)_+}} |g(x)|^2 e^{isx}\,dx.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Uncut finite-temperature Boltzmann GUE SFF and microcanonical onset]\label{cor:boltzmann_micro}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Uncut Boltzmann thermal SFF)} For every inverse temperature $\beta\in\R$ and $t_N\to\infty$ with $t_N/N\to c\in[0,\infty]$, \cref{thm:gue_process} holds verbatim for the unbounded Boltzmann filter $g_\beta(x)=e^{-\beta x}$, i.e., for $Z_N(\beta,t)=\Tr e^{(-\beta+it)H_N}$. In particular, this rigorously proves the thermal connected ramp slope ($c=0$, derived heuristically from the sine kernel in~\cite[Eqs.~(3.9)--(3.10)]{Okuyama19}) and plateau height ($c\ge 2$):
+\begin{equation}\label{eq:boltz_slope_plat}
+\lim_{\substack{t_N\to\infty\\ t_N/N\to 0}}\frac{\Var Z_N(\beta,t_N)}{t_N} = \frac{\sinh(4\beta)}{2\pi\beta},
+\qquad
+\lim_{\substack{t_N/N\to c\ge 2}}\frac{\Var Z_N(\beta,t_N)}{N} = \frac{I_1(4\beta)}{2\beta},
+\end{equation}
+where $I_1$ is the modified Bessel function of the first kind (with values $2/\pi$ and $1$ at $\beta=0$).
+\item \emph{(Microcanonical Gaussian window)} For the Gaussian filter $g_{E_0,\sigma}(x)=\exp(-(x-E_0)^2/(4\sigma^2))$ ($|E_0|<2$, $\sigma>0$), \cref{thm:gue_process} applies across all $c\in[0,\infty]$; in the narrow-window regime $\sigma\ll\sqrt{4-E_0^2}$, the transition from linear ramp to plateau occurs at the local energy-dependent onset time $c_{\mathrm{loc}}(E_0):=\sqrt{4-E_0^2}=2\pi\rho(E_0)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_gue_ramp_plateau_transition.pdf}
+\caption{Unfiltered GUE ramp-to-plateau transition (\cref{thm:gue_process}). (a)~Exact finite-$N$ variance $\Var Z_N(cN)/N$ for $N\in\{20,60,120\}$ collapsing onto $\int\min(\rho(x),c/(2\pi))\,dx$ (max error $9.10\times 10^{-5}$ at $N=120$), with plateau onset $c=2$. (b)~Finite-difference slope $\partial_c(\Var Z_N/N)$ at $N=120$ matching the exact semicircle derivative law $D_c(0)=\frac{1}{\pi}\sqrt{(4-c^2)_+}$ in~\eqref{eq:Dc_law}.}
+\label{fig:gue_transition}
+\end{figure}
+
+Next, we turn to general multi-cut orthogonal polynomial ensembles whose Jacobi coefficients are asymptotically $p$-periodic near site $N$ (an explicit structural hypothesis satisfied by bounded periodic-type Jacobi families and by special multi-cut potentials whose filling fractions make the theta-function recurrence asymptotics strictly periodic~\cite{DeiftKriecherbauerMcLaughlinVenakidesZhou99,KuijlaarsMcLaughlin00,BonnetDavidEynard00}; invariant polynomial external fields on $\R$ have unbounded support and generically quasi-periodic recurrence coefficients and are not covered by the uniformly bounded hypothesis of \cref{thm:multicut}). \leavevmode\phantomsection\label{nt:pperiodic}Fix an integer period $p\ge 1$ and periodic positive off-diagonal and real diagonal sequences $(a_n^{\mathrm{per}})_{n\in\Z}$, $(b_n^{\mathrm{per}})_{n\in\Z}$ with $a_{n+p}^{\mathrm{per}}=a_n^{\mathrm{per}}>0$ and $b_{n+p}^{\mathrm{per}}=b_n^{\mathrm{per}}$. Let $J_{\mathrm{per}}$ be the resulting two-sided $p$-periodic Jacobi operator on $\ell^2(\Z)$, with $p\times p$ Hermitian Floquet--Bloch matrix $H(\phi)$ ($\phi\in[-\pi,\pi]$), band eigenvalues $x_1(\phi)\le\cdots\le x_p(\phi)$, band intervals $I_r=[\alpha_r,\beta_r]:=x_r([0,\pi])$, essential spectrum $\Sigma:=\bigcup_{r=1}^p I_r$, and total bandwidth $|\Sigma|:=\sum_{r=1}^p(\beta_r-\alpha_r)$. For an $N$-dependent Jacobi matrix $J^{(N)}$ with coefficients $(a_n^{(N)},b_n^{(N)})$, define the near-cut periodic deviation at radius $R>0$ by
+\begin{equation}\label{eq:deltaNR}
+\delta_N(R) := \sup_{|m-N|\le R}\Bigl(\bigl|a_m^{(N)}-a_m^{\mathrm{per}}\bigr|+\bigl|b_m^{(N)}-b_m^{\mathrm{per}}\bigr|\Bigr),
+\end{equation}
+and suppose $\sup_N\|J^{(N)}\|_\op\le M_J < \infty$ (uniformly bounded Jacobi family).
+
+\begin{theorem}[Multi-cut asymptotically $p$-periodic ramp universality and inter-band beats]\label{thm:multicut}
+Let $(J^{(N)})_{N\ge 1}$ be a uniformly bounded sequence of Jacobi matrices ($\|J^{(N)}\|_\op\le M_J$), let $J_{\mathrm{per}}$ be $p$-periodic with essential spectrum $\Sigma=\bigcup_{r=1}^p[\alpha_r,\beta_r]$, and let $t_N\to\infty$ satisfy $t_N\le \leavevmode\phantomsection\label{nt:c0}c_0 N$ (for a small constant $c_0(M_J)>0$) and, for every fixed $K>0$, $t_N\,\delta_N(C_{\mathrm{LR}} t_N + \log t_N + K)\to 0$ with $C_{\mathrm{LR}}:=8e M_J$. Then for every filter $g\in C^2(\R)$ and every $S>0$, the rescaled process $G_N(g;s) := t_N^{-1/2}(Z_N(g;t_N+s)-\E Z_N(g;t_N+s))$ converges weakly in $C([-S,S];\C)$ to the centered, stationary, circular complex Gaussian process $G_{\Sigma,g}$ with covariance
+\begin{equation}\label{eq:thm3_cov}
+\begin{aligned}
+\E\bigl[G_{\Sigma,g}(s_1)\overline{G_{\Sigma,g}(s_2)}\bigr]
+&= \hat{\nu}_{\Sigma,g}(s_1-s_2) := \frac{1}{2\pi}\sum_{r=1}^p\int_{\alpha_r}^{\beta_r} |g(x)|^2 e^{i(s_1-s_2)x}\,dx,\\
+\E\bigl[G_{\Sigma,g}(s_1)G_{\Sigma,g}(s_2)\bigr] &= 0.
+\end{aligned}
+\end{equation}
+In particular, the ramp slope $\lim_{N\to\infty} t_N^{-1}\Var Z_N(g;t_N) = \frac{1}{2\pi}\int_\Sigma |g(x)|^2\,dx$ (and $|\Sigma|/(2\pi)$ for $g\equiv 1$) is strictly independent of the cut phase $N\bmod p$, even when the boundary coupling $a_N^{\mathrm{per}}$ oscillates with $N\bmod p$.
+\end{theorem}
+
+\begin{corollary}[Exponential non-self-averaging and thermal multi-cut beat suppression]\label{cor:non_self_avg}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Universal non-self-averaging)} Under the hypotheses of \cref{thm:gue_process}, \cref{cor:boltzmann_micro}, or \cref{thm:multicut} (confirming for filtered and thermal GUE across all $c\in[0,\infty]$ the circular complex-Gaussian non-self-averaging picture proved for Wigner matrices at $t\ll N^{5/17}$ and conjectured for $t\ll N$ in~\cite[Theorem~2.7 and Remark~2.11]{CipolloniErdosSchroder23}), whenever \leavevmode\phantomsection\label{nt:Mnu}$M_\nu:=\hat{\nu}(0)>0$, for every fixed $s\in\R$ the normalized connected SFF converges in distribution to a standard unit-mean exponential law:
+\begin{equation}\label{eq:exp1}
+\frac{|G_N(g;s)|^2}{\E|G_N(g;s)|^2} \;\Longrightarrow\; \Exp(1),
+\qquad
+\lim_{N\to\infty}\frac{\Var(|G_N(g;s)|^2)}{\bigl(\E|G_N(g;s)|^2\bigr)^2} = 1.
+\end{equation}
+\item \emph{(Thermal suppression of multi-cut beats)} For $g_\beta(x)=e^{-\beta x}$ on a $p$-cut spectrum $\Sigma=\bigcup_{r=1}^p[\alpha_r,\beta_r]$ under \cref{thm:multicut}, the exact limiting two-time covariance is
+\begin{equation}\label{eq:multicut_boltz}
+\hat{\nu}_{\Sigma,g_\beta}(s) = \frac{1}{2\pi}\sum_{r=1}^p\frac{e^{(-2\beta+is)\beta_r}-e^{(-2\beta+is)\alpha_r}}{-2\beta+is},
+\end{equation}
+whose inter-band interference oscillations are exponentially damped at rate $e^{-2\beta(\alpha_r-\alpha_1)}$ as $\beta\to+\infty$.
+\end{enumerate}
+\end{corollary}
+
+To quantify how time-window averaging restores self-averaging, let $G(\cdot)$ be any centered, stationary, circular complex Gaussian process with spectral measure $d\nu(x)=\phi_\nu(x)\,dx$ ($\phi_\nu\in L^1(\R)\cap L^2(\R)$, $M_\nu:=\int_\R\phi_\nu(x)\,dx>0$). For any nonnegative probability weight $\varphi\in L^2([0,1])$ with $\int_0^1\varphi(u)\,du=1$ and averaging window length $D>0$, define the time-windowed SFF and its relative variance by
+\begin{equation}\label{eq:SD_RV}
+\bar{S}_D(\varphi) := \frac{1}{D}\int_0^D \varphi\!\Bigl(\frac{s}{D}\Bigr)\,|G(s)|^2\,ds,
+\qquad
+\RV(\varphi;D) := \frac{\Var(\bar{S}_D(\varphi))}{\bigl(\E\bar{S}_D(\varphi)\bigr)^2}.
+\end{equation}
+
+\begin{theorem}[Windowed SFF $1/D$ cooling and unique thermal noise reversal $\beta_*$]\label{thm:window_cooling}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact $1/D$ cooling law)} For every $\varphi\in L^2([0,1])$ with $\varphi\ge 0$ and $\int_0^1\varphi(u)\,du=1$,
+\begin{equation}\label{eq:cooling_law}
+\lim_{D\to\infty} D\cdot\RV(\varphi;D) = 2\pi\,\|\varphi\|_{L^2([0,1])}^2\,\frac{\int_\R \phi_\nu(x)^2\,dx}{\bigl(\int_\R\phi_\nu(x)\,dx\bigr)^2}.
+\end{equation}
+\item \emph{(Exact thermal formulas and unique plateau-vs.-ramp reversal $\beta_*$)} For the Boltzmann GUE process (\cref{cor:boltzmann_micro}) under the flat boxcar kernel ($\varphi\equiv 1$),
+\begin{equation}\label{eq:boltz_rv}
+\lim_{D\to\infty} D\cdot\RV_{\mathrm{ramp}}(\beta;D) = 2\pi\beta\coth(4\beta),
+\qquad
+\lim_{D\to\infty} D\cdot\RV_{\mathrm{plat}}(\beta;D) = \frac{8\beta\cosh(8\beta)-\sinh(8\beta)}{8\pi\beta\,I_1(4\beta)^2},
+\end{equation}
+with $\beta=0$ limits $\pi/2$ and $16/(3\pi)$ (plateau noisier by $32/(3\pi^2)\approx 1.080759$, i.e., $+8.08\%$) and $\beta\to\infty$ asymptotics $2\pi\beta$ and $4\beta$ (ramp noisier by $\pi/2\approx 1.5708$). Moreover, there is a unique thermal noise-reversal point \leavevmode\phantomsection\label{nt:betastar}$\beta_*\in(0,\infty)$, certified to lie in $[0.1753964214,\,0.1753964234]$ ($\beta_*=0.17539642\ldots$) via $55$-digit interval arithmetic, such that the plateau is noisier for all $\beta\in(0,\beta_*)$ and the ramp is noisier for all $\beta\in(\beta_*,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Flat boxcar window optimality]\label{rem:boxcar}
+By Cauchy--Schwarz on $[0,1]$, every probability kernel $\varphi\in L^2([0,1])$ satisfies $\|\varphi\|_{L^2([0,1])}^2\ge 1$ with equality if and only if $\varphi=1$ almost everywhere. Consequently, the flat boxcar average uniquely minimizes the asymptotic relative variance~\eqref{eq:cooling_law} among all tapered windows (half-cosine incurs factor $\pi^2/8\approx 1.2337$, triangular $4/3\approx 1.3333$, and Hann $3/2=1.5000$).
+\end{remark}
+
+\begin{theorem}[Quantitative cumulant decay, Lieb--Robinson light cone, and sharpness]\label{thm:quantitative}
+The following quantitative bounds hold for higher cumulants, ballistic light-cone propagation, and ramp sharpness:
+\begin{enumerate}
+\item \emph{(Quantitative higher-cumulant decay)} For any orthogonal polynomial ensemble, any $m\ge 3$, and any bounded $f_1,\dots,f_m\in L^\infty(\mu)$ with $\max_r\|f_r\|_\infty\le \leavevmode\phantomsection\label{nt:M0Cm}M_0$, there is a universal combinatorial constant $C_m>0$ such that
+\begin{equation}\label{eq:cum_decay}
+\bigl|\kappa_m(X_{f_1},\dots,X_{f_m})\bigr| \;\le\; C_m\,M_0^{m-2}\,\max_{1\le r\le m}\Var(X_{f_r}).
+\end{equation}
+In particular, on any ramp or plateau with $\Var Z_N(g;t_N)\asymp\alpha_N\to\infty$, the normalized $m$-th cumulant of $G_N(g;s)$ decays as $O(\alpha_N^{-(m-2)/2})$ (and $|\kappa_4|/\kappa_2^2 = O(\alpha_N^{-1})$).
+\item \emph{(Exponential Lieb--Robinson light cone and Duhamel rate)} For any Jacobi operator $J$ with $\|J\|_\op\le M_J$, every $r\ge 0$, and every distance cutoff \leavevmode\phantomsection\label{nt:Lcut}$L\ge 1$,
+\begin{equation}\label{eq:lieb_robinson}
+\bigl\|\1_{|m-N|>L}\,e^{irJ}e_N\bigr\|_2 \;\le\; \Bigl(\frac{e M_J r}{L}\Bigr)^L \qquad (L\ge e M_J r).
+\end{equation}
+Consequently, in \cref{thm:multicut} for $g\equiv 1$ whenever the $p$ bands of $J_{\mathrm{per}}$ are separated by open spectral gaps (\leavevmode\phantomsection\label{nt:Dgap}$\Delta_{\mathrm{gap}}:=\min_{r\neq s}\inf_\phi|x_r(\phi)-x_s(\phi)|>0$, or $p=1$), there exist constants \leavevmode\phantomsection\label{nt:C123}$C_1,C_2,C_3,c_{\mathrm{LR}}>0$ (depending only on $J_{\mathrm{per}}$ and $M_J$) such that the finite-$N$ ramp slope obeys the quantitative rate
+\begin{equation}\label{eq:duhamel_rate}
+\Bigl|\frac{\Var Z_N(t)}{t} - \frac{|\Sigma|}{2\pi}\Bigr| \;\le\; C_1\,t^{-1/2} + C_2\,t\,\delta_N\bigl(C_{\mathrm{LR}} t + \log(t+2)\bigr) + C_3\,e^{-c_{\mathrm{LR}} t},
+\end{equation}
+which yields $O(t^{-1/2}+t/N)$ whenever $\delta_N(C_{\mathrm{LR}}t + \log(t+2))=O(N^{-1})$ (valid across $1\ll t\ll N$) and $O(t^{-1/2}+t^2/N)$ for general Lipschitz drift $|a_m^{(N)}-a_m^{\mathrm{per}}|+|b_m^{(N)}-b_m^{\mathrm{per}}|\le L_{\mathrm{dr}}|m-N|/N$ (valid across $1\ll t\ll N^{1/2}$).
+\item \emph{(Order-sharpness of \cref{thm:linear_bound} and Rajchman plateau attainment)} For the Chebyshev / free-Jacobi family ($a_n\equiv a>0$, $b_n\equiv b\in\R$), the asymptotic ramp slope is $|\Sigma|/(2\pi)=2a/\pi$ versus the upper bound $a$ in \cref{thm:linear_bound}, showing that the linear-in-$t$ scaling is order-sharp up to a multiplicative constant (the asymptotic free-Jacobi ratio is $2/\pi\approx 0.6366$, while the exact universal supremum over all $N,J,t>0$ is determined in \cref{thm:sharp_constant} to be $\kappa_*=\max_{x>0}(\sin^2 x)/x=0.72461135\ldots$; see also Open Problem~1). Moreover, for every orthogonal polynomial ensemble whose orthogonality measure $\mu$ is a Rajchman measure (i.e., \leavevmode\phantomsection\label{nt:hatmu}$\hat{\mu}(t):=\int_\R e^{itx}\,d\mu(x)\to 0$ as $|t|\to\infty$, in particular every absolutely continuous measure $\mu$), the plateau ceiling $N$ is attained as $|t|\to\infty$: $\lim_{|t|\to\infty}\Var Z_N(t)=N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Finite-$N$ windowed SFF convergence]\label{cor:finite_N_window}
+Under \cref{thm:gue_process}, \cref{cor:boltzmann_micro}, or \cref{thm:multicut}, for any fixed $D>0$ and $\varphi\in L^2([0,1])$ with $\varphi\ge 0$ and $\int_0^1\varphi=1$, the finite-$N$ windowed connected SFF $\bar{S}_{N,D}(\varphi):=D^{-1}\int_0^D\varphi(s/D)|G_N(g;s)|^2\,ds$ converges in distribution as $N\to\infty$ to $\bar{S}_D(\varphi)$ in~\eqref{eq:SD_RV}; in particular, for every $\varepsilon>0$, $\lim_{D\to\infty}\limsup_{N\to\infty}\Prob(|\bar{S}_{N,D}(\varphi)-M_\nu|>\varepsilon)=0$, with asymptotic relative variance governed by~\eqref{eq:cooling_law}.
+\end{corollary}
+
+\section{Determinantal cumulants and proof of \cref{thm:linear_bound}}\label{sec:linear_bound}
+
+\begin{lemma}[Exact determinantal covariance, commutator identity, and universal cumulant bound]\label{lem:det_cumulants}
+Let $(\lambda_1,\dots,\lambda_N)$ be an $N$-particle orthogonal polynomial ensemble with projection $P_N$, complement $Q_N=I-P_N$, and real symmetric Jacobi matrix $J$.
+\begin{enumerate}
+\item For any $f,h\in L^\infty(\mu)$,
+\begin{equation}\label{eq:det_cov}
+\begin{aligned}
+\Cov(X_f,X_h) &= \Tr\bigl(P_N f(J) Q_N h(J)^* P_N\bigr) = \Tr\bigl(Q_N f(J) P_N h(J)^* Q_N\bigr)\\
+&= \frac{1}{2}\Tr\bigl([f(J),P_N][h(J),P_N]^*\bigr).
+\end{aligned}
+\end{equation}
+In particular, $\Var(X_f)=\frac{1}{2}\|[f(J),P_N]\|_\HS^2$.
+\item For every $m\ge 3$ and $f_1,\dots,f_m\in L^\infty(\mu)$ with $\max_r\|f_r\|_\infty\le M_0$, the $m$-th joint cumulant satisfies~\eqref{eq:cum_decay}, namely $|\kappa_m(X_{f_1},\dots,X_{f_m})|\le C_m M_0^{m-2}\max_{1\le r\le m}\Var(X_{f_r})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Using the determinantal two-point correlation function $\rho_2(x,y)=K_N(x,x)K_N(y,y)-|K_N(x,y)|^2$ from~\eqref{eq:ope_density} and the unitary equivalence $\mathcal{U}^* M_f\mathcal{U}=f(J)$, $\mathcal{U}^* K_N\mathcal{U}=P_N$, we have
+\begin{align*}
+\Cov(X_f,X_h) &= \int_\R f(x)\overline{h(x)}\,K_N(x,x)\,d\mu(x) - \iint_{\R^2} f(x)\overline{h(y)}\,|K_N(x,y)|^2\,d\mu(x)\,d\mu(y)\\
+&= \Tr\bigl(P_N f(J) h(J)^* P_N\bigr) - \Tr\bigl(P_N f(J) P_N h(J)^* P_N\bigr) = \Tr\bigl(P_N f(J) Q_N h(J)^* P_N\bigr).
+\end{align*}
+Since $J=J^\top$ is real symmetric in the $\{e_n\}$ basis, $f(J)^\top=f(J)$, $(h(J)^*)^\top=\overline{h}(J)=h(J)^*$, $P_N^\top=P_N$, and $Q_N^\top=Q_N$; taking the matrix transpose inside the trace and using cyclicity yields $\Tr(P_N f(J)Q_N h(J)^* P_N)=\Tr(P_N h(J)^* Q_N f(J) P_N)=\Tr(Q_N f(J) P_N h(J)^* Q_N)$. Writing $[f(J),P_N]=Q_N f(J)P_N - P_N f(J)Q_N$ and multiplying by $[h(J),P_N]^*=P_N h(J)^* Q_N - Q_N h(J)^* P_N$ cancels both cross terms ($P_N Q_N=0$) and yields $\Tr([f(J),P_N][h(J),P_N]^*)=2\Cov(X_f,X_h)$, proving~\eqref{eq:det_cov}.
+
+(2)~For $\lambda=(\lambda_1,\dots,\lambda_m)\in\C^m$ with $\max_r|\lambda_r|$ small, put $A(\lambda):=\sum_{r=1}^m\lambda_r f_r(J)$. By the Fredholm determinant representation of the Laplace transform of a determinantal point process~\cite{Soshnikov02,BreuerDuits17},
+\[
+\log\E\bigl[e^{X_{A(\lambda)}}\bigr] = \Tr\log\bigl(I + P_N(e^{A(\lambda)}-I)P_N\bigr)
+= \sum_{\ell=1}^\infty\frac{(-1)^{\ell-1}}{\ell}\Tr\Bigl(\bigl(P_N(e^{A(\lambda)}-I)P_N\bigr)^\ell\Bigr).
+\]
+Since $\E[X_{A(\lambda)}]=\Tr(P_N A(\lambda)P_N)=\sum_{\ell=1}^\infty\frac{(-1)^{\ell-1}}{\ell}\Tr(P_N(e^{A(\lambda)}-I)^\ell P_N)$ is purely linear in $\lambda$, subtracting it leaves all derivatives of order $m\ge 2$ unchanged and produces
+\begin{equation}\label{eq:cgf_diff}
+\log\E\bigl[e^{X_{A(\lambda)}}\bigr] - \E\bigl[X_{A(\lambda)}\bigr]
+= \sum_{\ell=2}^\infty\frac{(-1)^{\ell-1}}{\ell}\Tr\Bigl(\bigl(P_N(e^{A(\lambda)}-I)P_N\bigr)^\ell - P_N(e^{A(\lambda)}-I)^\ell P_N\Bigr).
+\end{equation}
+Extracting the coefficient of $\lambda_1\cdots\lambda_m$ yields a finite combinatorial linear combination (with coefficients depending only on $m$) of terms $\Tr(P_N G_1 P_N G_2\cdots P_N G_\ell P_N - P_N G_1 G_2\cdots G_\ell P_N)$ with $2\le\ell\le m$, where each $G_j$ is a product of $k_j\ge 1$ operators from $\{f_1(J),\dots,f_m(J)\}$ and $\sum_{j=1}^\ell k_j=m$. Using $I-P_N=Q_N$, telescoping the inner projections gives
+\[
+P_N G_1 P_N\cdots P_N G_\ell P_N - P_N G_1\cdots G_\ell P_N
+= -\sum_{j=1}^{\ell-1}\bigl(P_N G_1 P_N\cdots P_N G_j Q_N\bigr)\bigl(Q_N G_{j+1}\cdots G_\ell P_N\bigr).
+\]
+By Cauchy--Schwarz for Hilbert--Schmidt operators ($|\Tr(BC)|\le\|B\|_\HS\|C\|_\HS$) together with the submultiplicative bound $\|P_N G_1\cdots P_N G_j Q_N\|_\HS\le\bigl(\prod_{u<j}\|G_u\|_\op\bigr)\|P_N G_j Q_N\|_\HS$, each summand is bounded in modulus by
+\[
+\Bigl(\prod_{u<j}\|G_u\|_\op\Bigr)\,\|[G_j,P_N]\|_\HS\,\|[G_{j+1}\cdots G_\ell,P_N]\|_\HS.
+\]
+By the Leibniz rule $[f_{r_1}(J)\cdots f_{r_k}(J),P_N]=\sum_{v=1}^k f_{r_1}(J)\cdots [f_{r_v}(J),P_N]\cdots f_{r_k}(J)$, every factor $G$ of degree $k$ obeys $\|[G,P_N]\|_\HS\le k M_0^{k-1}\max_r\|[f_r(J),P_N]\|_\HS$. Multiplying the two commutator bounds gives at most $m^2 M_0^{m-2}\max_r\|[f_r(J),P_N]\|_\HS^2 = 2m^2 M_0^{m-2}\max_r\Var(X_{f_r})$ by~(1). Summing over the finitely many partitions of $\{1,\dots,m\}$ proves~\eqref{eq:cum_decay}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:linear_bound}]
+Put $V_g(t):=\Var Z_N(g;t)$. By \cref{lem:det_cumulants}(1) and the fact that $g(J)$ commutes with $U_t=e^{itJ}$,
+\begin{equation}\label{eq:Vgt}
+V_g(t) = \Tr\bigl(P_N g(J) U_t Q_N U_{-t} g(J)^* P_N\bigr) = \Tr\bigl(g(J)^* P_N g(J)\,U_t Q_N U_{-t}\bigr).
+\end{equation}
+Since $0\preceq U_t Q_N U_{-t}\preceq I$, the plateau bound follows immediately:
+\[
+V_g(t) \;\le\; \Tr\bigl(g(J)^* P_N g(J)\bigr) = \Tr\bigl(P_N|g|^2(J)P_N\bigr) = \sum_{n=0}^{N-1}\|g(J)e_n\|_2^2 \;\le\; \|g\|_\infty^2 N.
+\]
+For the linear bound, check the tridiagonal commutator $[J,P_N]$ on the basis $\{e_n\}_{n\ge 0}$ using~\eqref{eq:jacobi}: $(JP_N-P_N J)e_{N-1}=Q_N J e_{N-1}=a_N e_N$, $(JP_N-P_N J)e_N=-P_N J e_N=-a_N e_{N-1}$, and $(JP_N-P_N J)e_m=0$ for all $m\notin\{N-1,N\}$. Hence
+\begin{equation}\label{eq:JP_comm}
+[J,P_N] = a_N\bigl(|e_N\rangle\langle e_{N-1}| - |e_{N-1}\rangle\langle e_N|\bigr)
+\end{equation}
+is a bounded rank-$2$ operator supported on $\operatorname{span}\{e_{N-1},e_N\}\subset\Dom(J)$. For any $u,v\in\Dom(J)$, differentiating $\langle u,U_r Q_N U_{-r}v\rangle$ in $r$ gives $\frac{d}{dr}\langle u,U_r Q_N U_{-r}v\rangle = i\langle u,U_r[J,Q_N]U_{-r}v\rangle = -i\langle u,U_r[J,P_N]U_{-r}v\rangle$. Integrating over $r\in[0,t]$ and extending from the dense core $\Dom(J)$ gives the exact trace-norm Duhamel identity
+\[
+U_t Q_N U_{-t} - Q_N = -i\int_0^t U_r[J,P_N]U_{-r}\,dr.
+\]
+Multiplying by the trace-class operator $g(J)^* P_N g(J)$, taking the trace, and using $g(J)U_r=U_r g(J)$ and $R_r=U_{-r}P_N U_r$ gives
+\begin{equation}\label{eq:Vg_duhamel}
+V_g(t) - V_g(0) = -i\int_0^t \Tr\bigl(R_r\,g(J)[J,P_N]g(J)^*\bigr)\,dr.
+\end{equation}
+Now put $u=g(J)e_N$ and $v=g(J)e_{N-1}$, so $T_g := g(J)[J,P_N]g(J)^* = a_N(|u\rangle\langle v| - |v\rangle\langle u|)$. Because $|g|^2$ is real-valued and $J$ is real symmetric in $\{e_n\}$, the operator $|g|^2(J)=g(J)^*g(J)$ is real symmetric, so $\langle v,u\rangle = \langle e_{N-1},|g|^2(J)e_N\rangle\in\R$ and therefore
+\[
+\Tr(T_g) = a_N\bigl(\langle v,u\rangle - \langle u,v\rangle\bigr) = 2i a_N\operatorname{Im}\langle e_{N-1},|g|^2(J)e_N\rangle = 0.
+\]
+Consequently we may shift $R_r$ by $-\frac{1}{2}I$ inside~\eqref{eq:Vg_duhamel} without changing the trace:
+\[
+V_g(t) - V_g(0) = -i\int_0^t \Tr\Bigl(\bigl(R_r-\tfrac{1}{2}I\bigr)\,T_g\Bigr)\,dr.
+\]
+Because $R_r$ is an orthogonal projection ($0\preceq R_r\preceq I$), $\|R_r-\frac{1}{2}I\|_\op\le\frac{1}{2}$. Moreover, $T_g^*=-T_g$ is skew-Hermitian of rank at most $2$ on $\operatorname{span}\{u,v\}$, and a direct calculation of $T_g^* T_g = a_N^2(\|u\|_2^2|v\rangle\langle v|+\|v\|_2^2|u\rangle\langle u|-\langle v,u\rangle|u\rangle\langle v|-\langle u,v\rangle|v\rangle\langle u|)$ shows that its two nonzero eigenvalues are equal to $a_N^2(\|u\|_2^2\|v\|_2^2-|\langle u,v\rangle|^2)=a_N^2\Gamma_N(g)^2$, whence its trace norm is \leavevmode\phantomsection\label{nt:trnorm}$\|T_g\|_1 = 2a_N\Gamma_N(g)$. Applying $|\Tr(AB)|\le\|A\|_\op\|B\|_1$ yields
+\[
+\bigl|\Tr\bigl((R_r-\tfrac{1}{2}I)T_g\bigr)\bigr| \;\le\; \frac{1}{2}\cdot 2a_N\Gamma_N(g) = a_N\Gamma_N(g),
+\]
+and integrating over $r\in[0,t]$ (with $V_g(0)=\Var X_g$) establishes~\eqref{eq:thm1}.
+\end{proof}
+
+\begin{theorem}[Sharp unfiltered constant $C_* = \kappa_*$ via Grassmannian principal angles]\label{thm:sharp_constant}
+Let $J$ be any self-adjoint Jacobi matrix on $\ell^2(\N_0)$ with $a_n>0$ ($n\ge 1$, bounded or unbounded; in the limit-circle case, any chosen self-adjoint extension, since $e_n\in\Dom(J)$ for all $n\ge 0$). Fix $N\ge 1$ and $t\in\R$, let \leavevmode\phantomsection\label{nt:calEN}$\mathcal{E}_N := \operatorname{span}\{e_0,\dots,e_{N-1}\}$ be the range of $P_N$, and let $0\le\leavevmode\phantomsection\label{nt:thetaj}\theta_1\le\cdots\le\theta_N\le\pi/2$ be the principal (Jordan) angles between $\mathcal{E}_N$ and $U_t\mathcal{E}_N$ (so $\sin\theta_j$ are the singular values of $Q_N U_t P_N$ and $\Var Z_N(t)=\sum_{j=1}^N\sin^2\theta_j$). Define \leavevmode\phantomsection\label{nt:kappastar}$\kappa_* := \max_{x>0}(\sin^2 x)/x = (\sin^2 x_*)/x_* = 0.7246113537767\ldots$, where \leavevmode\phantomsection\label{nt:xstar}$x_* = 1.1655611852\ldots$ is the unique root of $\tan x = 2x$ in $(0,\pi/2)$, and set \leavevmode\phantomsection\label{nt:PsiN}$\Psi_N(x) := \max\bigl\{\sum_{j=1}^N\sin^2\phi_j : \phi_j\in[0,\pi/2],\,\sum_{j=1}^N\phi_j\le x\bigr\}$ for $x\ge 0$.
+\begin{enumerate}
+\item \emph{(Principal-angle speed limit; corollary of~\cite{Neretin01,AntezanaLarotondaVarela11})} Every $N\ge 1$ and $t\in\R$ satisfy
+\begin{equation}\label{eq:angle_speed_limit}
+\sum_{j=1}^N \theta_j \;\le\; a_N |t|.
+\end{equation}
+\item \emph{(Sharp universal envelope)} For every $N\ge 1$ and $t\in\R$,
+\begin{equation}\label{eq:sharp_envelope}
+\Var Z_N(t) \;\le\; \Psi_N(a_N|t|) \;\le\; \min\bigl(\kappa_* a_N|t|,\; a_N^2 t^2,\; N\bigr),
+\end{equation}
+and in particular $\Var Z_N(t)\le\sin^2(a_N t)$ whenever $a_N|t|\le\pi/2$.
+\item \emph{(Exact sharpness)} For every $N\ge 1$, the universal constant \leavevmode\phantomsection\label{nt:Cstar}$C_* := \sup_{N,J,t>0}\Var Z_N(t)/(a_N t)$ equals $\kappa_*$, and in fact $\sup_{J,\,a_N=a,\,t>0}\Var Z_N(t)/(at) = \kappa_*$ for each fixed $N\ge 1$ and $a>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Since $J$ and $\mathcal{E}_N$ are real, $U_{-t}\mathcal{E}_N = \overline{U_t\mathcal{E}_N}$ has the same principal angles with $\mathcal{E}_N$ as $U_t\mathcal{E}_N$, so we may take $t>0$. For $N$-dimensional subspaces $\mathcal{W}_1,\mathcal{W}_2\subset\ell^2(\N_0)$, define the $\ell^1$ Grassmannian angular functional \leavevmode\phantomsection\label{nt:d1ang}$d_1(\mathcal{W}_1,\mathcal{W}_2):=\sum_{j=1}^N\theta_j(\mathcal{W}_1,\mathcal{W}_2)$. By the Grassmannian geodesic-distance theorems of Neretin~\cite[Theorem~A and Corollary~15]{Neretin01} and Antezana--Larotonda--Varela~\cite[Theorems~4.7 and~4.10]{AntezanaLarotondaVarela11} (applied inside the finite-dimensional span $\mathcal{W}_1+\mathcal{W}_2+\mathcal{W}_3$ of any triple of $N$-dimensional subspaces, where $d_1$ is the Finsler geodesic distance for the trace norm on the Grassmannian; for $N=1$ this reduces to the Mandelstam--Tamm speed limit), $d_1$ is a unitarily invariant metric on the Grassmannian of $N$-dimensional subspaces. To cover arbitrary unbounded self-adjoint $J$, subdivide $[0,t]$ into $n\ge 1$ equal steps of length $h=t/n$. Iterating the triangle inequality and using unitary invariance of $d_1$ gives
+\[
+d_1(\mathcal{E}_N,U_t\mathcal{E}_N)
+\;\le\; \sum_{k=1}^n d_1\bigl(U_{(k-1)h}\mathcal{E}_N,\,U_{kh}\mathcal{E}_N\bigr)
+= n\,d_1(\mathcal{E}_N,U_h\mathcal{E}_N).
+\]
+Because every basis vector $e_0,\dots,e_{N-1}$ lies in $\Dom(J)$, Stone's theorem gives $U_h e_k = e_k + i h J e_k + o(h)$ in $\ell^2(\N_0)$ as $h\downarrow 0$ for each $0\le k\le N-1$. Since $\mathcal{E}_N$ is finite-dimensional, strong convergence on $\mathcal{E}_N$ is operator-norm convergence, so using $Q_N J P_N = a_N|e_N\rangle\langle e_{N-1}|$ from~\eqref{eq:jacobi} we obtain
+\[
+Q_N U_h P_N = i h\,Q_N J P_N + o(h) = i h a_N|e_N\rangle\langle e_{N-1}| + o(h)
+\]
+in operator norm. By Weyl's singular-value perturbation inequality, the singular values $s_j(Q_N U_h P_N)$ satisfy $s_1(Q_N U_h P_N) = a_N h + o(h)$ and $s_j(Q_N U_h P_N) = o(h)$ for $2\le j\le N$, whence $d_1(\mathcal{E}_N,U_h\mathcal{E}_N) = \sum_{j=1}^N\arcsin s_j(Q_N U_h P_N) = a_N h + o(h)$. Multiplying by $n=t/h$ and letting $n\to\infty$ proves~\eqref{eq:angle_speed_limit}.
+
+(2)~By \cref{lem:det_cumulants}(1), $\Var Z_N(t) = \|Q_N U_t P_N\|_\HS^2 = \sum_{j=1}^N\sin^2\theta_j$, so~\eqref{eq:angle_speed_limit} immediately yields $\Var Z_N(t)\le\Psi_N(a_N|t|)$. Because $\sin^2\theta\le\kappa_*\theta$ and $\sin^2\theta\le\theta^2$ for all $\theta\ge 0$, we obtain $\sum_{j=1}^N\sin^2\theta_j \le \kappa_*\sum_{j=1}^N\theta_j \le \kappa_* a_N|t|$ and $\sum_{j=1}^N\sin^2\theta_j \le (\sum_{j=1}^N\theta_j)^2 \le a_N^2 t^2$ (the quadratic bound $\Var Z_N(t)\le a_N^2 t^2$ also follows directly from the Lipschitz variance bound of Hardy~\cite[Lemma~4.1]{Hardy18} applied to $f(x)=e^{itx}$), while $\sin^2\theta_j\le 1$ gives $\Var Z_N(t)\le N$, proving~\eqref{eq:sharp_envelope}. Moreover, whenever $\alpha,\beta\ge 0$ satisfy $\alpha+\beta\le\pi/2$, the trigonometric identity
+\[
+\sin^2(\alpha+\beta) - \sin^2\alpha - \sin^2\beta = 2\sin\alpha\sin\beta\cos(\alpha+\beta) \;\ge\; 0
+\]
+shows that merging any two angles cannot decrease $\sum_{j=1}^N\sin^2\theta_j$; iterating this merge yields $\Psi_N(x)=\sin^2 x$ for all $x\in[0,\pi/2]$, hence $\Var Z_N(t)\le\sin^2(a_N t)$ for $a_N|t|\le\pi/2$.
+
+(3)~By~\eqref{eq:sharp_envelope}, $C_*\le\kappa_*$. Conversely, fix any $N\ge 1$ and $a>0$, and for $\varepsilon>0$ define the Jacobi matrix $J_\varepsilon$ with $b_n\equiv 0$, $a_N=a$, and $a_n=\varepsilon$ for all $n\neq N$. Let \leavevmode\phantomsection\label{nt:J0}$J_0 := a(|e_{N-1}\rangle\langle e_N| + |e_N\rangle\langle e_{N-1}|)$ be the decoupled two-level block. Because $J_\varepsilon - J_0$ is tridiagonal with zero diagonal and off-diagonals in $\{0,\varepsilon\}$, we have $\|J_\varepsilon - J_0\|_\op \le 2\varepsilon$, so Duhamel's formula gives $\|e^{itJ_\varepsilon} - e^{itJ_0}\|_\op \le 2\varepsilon|t|\to 0$ as $\varepsilon\downarrow 0$. Since $e^{itJ_0}e_k = e_k\in\mathcal{E}_N$ for $0\le k\le N-2$ and $e^{itJ_0}e_{N-1} = \cos(at)e_{N-1} + i\sin(at)e_N$, we have $\|Q_N e^{itJ_0}P_N\|_\HS^2 = \sin^2(at)$, and finite rank of $P_N$ implies $\lim_{\varepsilon\downarrow 0}\|Q_N e^{itJ_\varepsilon}P_N\|_\HS^2 = \sin^2(at)$ for every $t\in\R$. Evaluating at $t=x_*/a$ yields $\lim_{\varepsilon\downarrow 0}\|Q_N e^{i(x_*/a)J_\varepsilon}P_N\|_\HS^2 / x_* = (\sin^2 x_*)/x_* = \kappa_*$, establishing $C_* = \kappa_*$.
+\end{proof}
+
+\section{Glauber--Heisenberg GUE projection limit and proof of \cref{thm:gue_process} and \cref{cor:boltzmann_micro}}\label{sec:gue}
+
+For GUE, let $a$ and $a^\dagger$ be the standard harmonic-oscillator lowering and raising operators on $\ell^2(\N_0)$ ($a e_n=\sqrt{n}\,e_{n-1}$, $a^\dagger e_n=\sqrt{n+1}\,e_{n+1}$, $[a,a^\dagger]=I$), with number operator \leavevmode\phantomsection\label{nt:Nop}$N_\op := a^\dagger a$ ($N_\op e_n = n e_n$) and momentum operator $P_{\mathrm{mom}}:=i(a^\dagger-a)$. Then $J = N^{-1/2}(a+a^\dagger)$, so $U_t = e^{itJ} = \exp(i t N^{-1/2}(a+a^\dagger))$ is the exact Glauber displacement operator. \leavevmode\phantomsection\label{nt:SNshift}Define the shift isometry $S_N:\ell^2(\Z_{\ge -N})\to\ell^2(\N_0)$ by $S_N\delta_k := e_{N+k}$ (extended by zero on $\delta_k$ for $k<-N$, so $S_N^*: \ell^2(\N_0)\to\ell^2(\Z)$ maps $e_{N+k}\mapsto\delta_k$), let $S_{\mathrm{sh}}:\ell^2(\Z)\to\ell^2(\Z)$ be the right shift $S_{\mathrm{sh}}\delta_k=\delta_{k+1}$, and let $\mathcal{F}:\ell^2(\Z)\to L^2(\T,\frac{d\theta}{2\pi})$ be the Fourier unitary $(\mathcal{F}\delta_k)(\theta):=e^{ik\theta}$ ($\T:=[-\pi,\pi]$), under which $J_{\mathrm{free}}:=S_{\mathrm{sh}}+S_{\mathrm{sh}}^*$ becomes multiplication by $2\cos\theta$ and $i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*)$ becomes multiplication by $-2\sin\theta$. For each $c\in[0,\infty]$, define the orthogonal projection $\Pi_c$ on $\ell^2(\Z)$ by
+\begin{equation}\label{eq:Pic}
+\mathcal{F}\Pi_c\mathcal{F}^* := M_{\1_{\{2\sin\theta>c\}}} \quad (c\in[0,\infty)), \qquad \Pi_\infty := 0.
+\end{equation}
+
+\begin{lemma}[Exact Glauber--Heisenberg identities, strong projection limit, and WOT vanishing]\label{lem:glauber_heisenberg}
+For the $N\times N$ GUE Jacobi matrix $J=N^{-1/2}(a+a^\dagger)$:
+\begin{enumerate}
+\item \emph{(Exact Glauber--Heisenberg operator identities)} For every $\tau\in\R$, on the core $\mathcal{D}_0$,
+\begin{equation}\label{eq:glauber_id}
+U_{-\tau}P_{\mathrm{mom}}U_\tau = P_{\mathrm{mom}} + \frac{2\tau}{\sqrt{N}}\,I,
+\qquad
+U_{-\tau}N_\op U_\tau = N_\op + \frac{\tau}{\sqrt{N}}\,P_{\mathrm{mom}} + \frac{\tau^2}{N}\,I.
+\end{equation}
+\item \emph{(Strong convergence of $R_{t_N}$ across all $c\in[0,\infty]$)} For every sequence $t_N\to\infty$ with $t_N/N\to c\in[0,\infty]$,
+\begin{equation}\label{eq:Rt_sot}
+S_N^* R_{t_N} S_N \;\xrightarrow{\;\mathrm{SOT}\;}\; \Pi_c \qquad \text{on }\ell^2(\Z).
+\end{equation}
+\item \emph{(Universal weak vanishing of $U_{\tau_N}$)} For every sequence $\tau_N\to\infty$ (at any rate relative to $N$),
+\begin{equation}\label{eq:Utau_wot}
+S_N^* U_{\tau_N} S_N \;\xrightarrow{\;\mathrm{WOT}\;}\; 0 \qquad \text{on }\ell^2(\Z).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~On $\mathcal{D}_0$, $[a+a^\dagger, P_{\mathrm{mom}}]=i([a,a^\dagger]-[a^\dagger,a])=2iI$ and $[N_\op,a+a^\dagger]=a^\dagger-a=-iP_{\mathrm{mom}}$. Since $U_\tau=e^{i\tau J}$ preserves the Schwartz core of $\mathcal{U}\mathcal{D}_0$, differentiating gives $\frac{d}{d\tau}(U_{-\tau}P_{\mathrm{mom}}U_\tau)=-iU_{-\tau}[J,P_{\mathrm{mom}}]U_\tau=2N^{-1/2}I$, yielding the first identity of~\eqref{eq:glauber_id}. Differentiating $U_{-\tau}N_\op U_\tau$ gives $\frac{d}{d\tau}(U_{-\tau}N_\op U_\tau)=-iU_{-\tau}[J,N_\op]U_\tau=N^{-1/2}U_{-\tau}P_{\mathrm{mom}}U_\tau=N^{-1/2}P_{\mathrm{mom}}+2\tau N^{-1}I$, and integrating from $0$ to $\tau$ yields the second identity of~\eqref{eq:glauber_id}.
+
+(2)~Note that $P_N = \1_{(-\infty,0)}(N_\op - N + \frac{1}{2})$, so $R_{t_N}=\1_{(-\infty,0)}(U_{-t_N}(N_\op - N + \frac{1}{2})U_{t_N})$. Define the rescaled self-adjoint operator $A_N$ on $\ell^2(\Z)$ to equal $S_N^*\bigl(\gamma_N^{-1}U_{-t_N}(N_\op - N + \frac{1}{2})U_{t_N}\bigr)S_N$ on $\ell^2(\Z_{\ge -N})$ and $+I$ on $\ell^2(\Z_{<-N})$, where $\gamma_N := t_N$ if $c=0$, $\gamma_N := N$ if $c\in(0,\infty)$, and $\gamma_N := t_N^2/N$ if $c=\infty$. Then $S_N^* R_{t_N}S_N = \1_{(-\infty,0)}(A_N)$ identically on $\ell^2(\Z)$. By~\eqref{eq:glauber_id}, on $\ell^2(\Z_{\ge -N})$,
+\[
+A_N = \frac{1}{\gamma_N}\Bigl(\widehat{k}+\frac{1}{2}\Bigr) + \frac{t_N^2}{N\gamma_N}\,I + \frac{t_N}{\gamma_N}\,S_N^*\frac{P_{\mathrm{mom}}}{\sqrt{N}}S_N,
+\]
+where $\widehat{k}\delta_k = k\delta_k$. For every fixed basis vector $\delta_k$ (and $N>|k|+1$), $S_N^*(N^{-1/2}P_{\mathrm{mom}})S_N\delta_k = i(\sqrt{1+(k+1)/N}\,\delta_{k+1}-\sqrt{1+k/N}\,\delta_{k-1})\to i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*)\delta_k$ in $\ell^2(\Z)$. Therefore $A_N v\to A_\infty v$ strongly for every $v$ in the dense subspace $D_\Z:=\operatorname{span}\{\delta_k:k\in\Z\}$, where $A_\infty$ is the bounded self-adjoint operator on $\ell^2(\Z)$ given in Fourier space by $M_{-2\sin\theta}$ ($c=0$), $M_{c^2-2c\sin\theta}$ ($c\in(0,\infty)$), and $I$ ($c=\infty$). On $\ell^2(\Z_{\ge -N})$, $A_N$ is a symmetric tridiagonal operator whose off-diagonal weights grow as $O(\sqrt{k})$, so Carleman's criterion ($\sum_{k\ge 1} k^{-1/2}=\infty$) implies that $A_N$ is essentially self-adjoint on $D_\Z$ (and $A_N=I$ on $\ell^2(\Z_{<-N})$). Thus $D_\Z$ is a common core for every $A_N$ and for the bounded self-adjoint operator $A_\infty$, so $A_N\to A_\infty$ in the strong resolvent sense by~\cite[Theorem~VIII.25(a)]{ReedSimon80}. Because $0$ is not an eigenvalue of $A_\infty$ in any of the three cases ($\{\theta\in\T:\sin\theta=0\}$ and $\{\theta\in\T:2\sin\theta=c\}$ have Lebesgue measure zero),~\cite[Theorem~VIII.24(b)]{ReedSimon80} yields $\1_{(-\infty,0)}(A_N)\to\1_{(-\infty,0)}(A_\infty)=\Pi_c$ strongly, proving~\eqref{eq:Rt_sot}.
+
+(3)~Since $\|S_N^* U_{\tau_N}S_N\|_\op\le 1$, by weak operator compactness it suffices to show that every WOT subsequential limit $W_{\lim}\in\mathcal{B}(\ell^2(\Z))$ along a subsequence with $\tau_N/N\to\leavevmode\phantomsection\label{nt:kaplim}\kappa\in[0,\infty]$ satisfies $W_{\lim}=0$. Multiplying the second identity of~\eqref{eq:glauber_id} on the left by $U_{\tau_N}$ yields $N_\op U_{\tau_N}-U_{\tau_N}N_\op = U_{\tau_N}(\frac{\tau_N^2}{N}I+\frac{\tau_N}{\sqrt{N}}P_{\mathrm{mom}})$. Evaluating $\langle e_{N+j},\,\cdot\,e_{N+k}\rangle$ for any fixed $j,k\in\Z$ gives
+\[
+(j-k)\langle\delta_j,S_N^* U_{\tau_N}S_N\delta_k\rangle
+= \frac{\tau_N^2}{N}\langle\delta_j,S_N^* U_{\tau_N}S_N\delta_k\rangle
++ \tau_N\Bigl\langle\delta_j,\,S_N^* U_{\tau_N}S_N\bigl(S_N^* N^{-1/2}P_{\mathrm{mom}}S_N\delta_k\bigr)\Bigr\rangle.
+\]
+If $\kappa\in[0,\infty)$, divide by $\tau_N$ and let $N\to\infty$: since $\tau_N\to\infty$ and $S_N^* N^{-1/2}P_{\mathrm{mom}}S_N\delta_k\to i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*)\delta_k$ strongly, we obtain $0 = \langle\delta_j, W_{\lim}(\kappa I + i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*))\delta_k\rangle$ for all $j,k\in\Z$, i.e., $W_{\lim}(\kappa I + i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*))=0$. In Fourier space, $\kappa I + i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*)=M_{\kappa-2\sin\theta}$, whose zero set has Lebesgue measure zero for every $\kappa\in[0,\infty)$; hence $\range(\kappa I + i(S_{\mathrm{sh}}-S_{\mathrm{sh}}^*))$ is dense in $\ell^2(\Z)$, forcing $W_{\lim}=0$. If $\kappa=\infty$, dividing by $\tau_N^2/N$ and sending $N\to\infty$ yields $0=\langle\delta_j,W_{\lim}\delta_k\rangle$, again forcing $W_{\lim}=0$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_gue_two_time_covariance.pdf}
+\caption{Two-time covariance and circularity of the GUE SFF at $N=100$ (\cref{thm:gue_process,lem:glauber_heisenberg}). (a)~Normalized covariance $\Cov(G_N(s),G_N(0))$ across the ramp ($c=0$, $\sin(2s)/(\pi s)$, max err $8.89\times 10^{-3}$), transition ($c=1$, max err $1.62\times 10^{-3}$), and plateau ($c=2.5$, $J_1(2s)/s$, max err $5.31\times 10^{-5}$). (b)~Modulus of the pseudo-covariance $|\Cov(G_N(s),\overline{G_N(0)})|$, small on the ramp and transition and dropping below double-precision roundoff ($< 10^{-13}$) on the plateau.}
+\label{fig:gue_two_time}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:gue_process}]
+We establish (i)~covariance convergence, (ii)~vanishing pseudo-covariance, (iii)~Gaussian finite-dimensional distributions, and (iv)~tightness in $C([-S,S];\C)$.
+
+\emph{Step~1 (Covariance limit for polynomials $g$).} Fix a polynomial $g(x)=\sum_{m=0}^{\leavevmode\phantomsection\label{nt:degd}d} c_m x^m$ and any $s\in\R$. Set $F_g(t;s):=\Cov(Z_N(g;t+s),Z_N(g;t))=\Tr(g(J)^*P_N g(J)U_s\,U_t Q_N U_{-t})$. By the exact Duhamel step of~\eqref{eq:Vg_duhamel} with $g(J)U_s$ in place of $g(J)$,
+\begin{equation}\label{eq:Fg_deriv}
+\partial_t F_g(t;s) = -i a_N\Bigl(\langle g(J)e_{N-1},\,R_t\,g(J)U_s e_N\rangle - \langle g(J)e_N,\,R_t\,g(J)U_s e_{N-1}\rangle\Bigr)
+\end{equation}
+(where $a_N=\sqrt{N/N}=1$ for GUE). For any fixed polynomial $g$ and $s\in\R$, $S_N^* J S_N\to J_{\mathrm{free}}$ strongly on $D_\Z$ implies $S_N^* g(J)e_{N-1}\to g(J_{\mathrm{free}})\delta_{-1}$ and $S_N^* g(J)U_s e_N\to g(J_{\mathrm{free}})e^{isJ_{\mathrm{free}}}\delta_0$ strongly in $\ell^2(\Z)$ (and similarly with $N-1,N$ swapped). Combining with \cref{lem:glauber_heisenberg}(2) along $t_N(u):=u t_N$ ($u\in(0,1]$):
+\begin{align*}
+\lim_{N\to\infty}\partial_t F_g(u t_N;s)
+&= -i\Bigl(\langle g(J_{\mathrm{free}})\delta_{-1},\,\Pi_{uc}\,g(J_{\mathrm{free}})e^{isJ_{\mathrm{free}}}\delta_0\rangle - \langle g(J_{\mathrm{free}})\delta_0,\,\Pi_{uc}\,g(J_{\mathrm{free}})e^{isJ_{\mathrm{free}}}\delta_{-1}\rangle\Bigr)\\
+&= -i\int_{-\pi}^{\pi}|g(2\cos\theta)|^2 e^{2is\cos\theta}\,\1_{\{2\sin\theta>uc\}}\bigl(e^{i\theta}-e^{-i\theta}\bigr)\,\frac{d\theta}{2\pi}\\
+&= \int_{-\pi}^{\pi}|g(2\cos\theta)|^2 e^{2is\cos\theta}\,\1_{\{2\sin\theta>uc\}}\,(2\sin\theta)\,\frac{d\theta}{2\pi}.
+\end{align*}
+Substituting $x=2\cos\theta$ on $\theta\in(0,\pi)$ (where $2\sin\theta=\sqrt{4-x^2}=2\pi\rho(x)$ and $2\sin\theta\,d\theta=dx$) yields
+\begin{equation}\label{eq:Fg_deriv_lim}
+\lim_{N\to\infty}\partial_t F_g(u t_N;s) = \frac{1}{2\pi}\int_{-2}^2 |g(x)|^2 e^{isx}\,\1_{\{\rho(x)>uc/(2\pi)\}}\,dx = D_{uc,g}(s).
+\end{equation}
+Since $P_N g(J) U_s Q_N = (P_N g(J) P_N)(P_N U_s Q_N) + (P_N g(J) Q_N)U_s Q_N$, where $Q_N g(J)P_N$ and $P_N g(J)Q_N$ have rank at most $d$ and uniformly bounded norm, $\|P_N g(J)P_N\|_\op\le C_g$ (as $a_n\le 1$ on $P_N$), and $\|P_N U_s Q_N\|_\HS = \sqrt{\Var Z_N(s)}\le\sqrt{|s|}$ by \cref{thm:linear_bound}, we have $|F_g(0;s)|\le\|P_N g(J)U_s Q_N\|_\HS\|Q_N g(J)^* P_N\|_\HS\le C_{g,s}$ uniformly in $N$; integrating~\eqref{eq:Fg_deriv} from $0$ to $t_N$:
+\begin{itemize}
+\item For $c=0$ ($\alpha_N=t_N$): $\frac{1}{t_N}F_g(t_N;s) = \frac{F_g(0;s)}{t_N} + \int_0^1 \partial_t F_g(u t_N;s)\,du$. Because $|\partial_t F_g(r;s)|\le 2\|g(J)e_{N-1}\|_2\|g(J)e_N\|_2\le C_g$ uniformly, bounded convergence gives $\frac{1}{t_N}F_g(t_N;s)\to\int_0^1 D_{0,g}(s)\,du = \widehat{\nu}_{0,g}(s)$.
+\item For $c\in(0,\infty)$ ($\alpha_N=N$): $\frac{1}{N}F_g(t_N;s)=\frac{F_g(0;s)}{N} + \frac{t_N}{N}\int_0^1 \partial_t F_g(u t_N;s)\,du\to c\int_0^1 D_{uc,g}(s)\,du = \int_0^c D_{c',g}(s)\,dc' = \int_{-2}^2|g(x)|^2\min(\rho(x),c/(2\pi))e^{isx}\,dx=\widehat{\nu}_{c,g}(s)$.
+\item For $c=\infty$ ($\alpha_N=N$): decompose
+\[
+\frac{1}{N}F_g(t_N;s) = \frac{1}{N}\Tr\bigl(P_N|g|^2(J)U_s P_N\bigr) - \frac{1}{N}\Tr\bigl(P_N g(J)U_{t_N+s}P_N U_{-t_N}g(J)^* P_N\bigr).
+\]
+By Wigner's semicircle law for GUE, $\frac{1}{N}\Tr(P_N|g|^2(J)U_s P_N)=\E[N^{-1}\Tr(|g(H_N)|^2 e^{isH_N})]\to\int_{-2}^2|g(x)|^2 e^{isx}\rho(x)\,dx=\widehat{\nu}_{\infty,g}(s)$. For the second term, for any $\tau_N/N\to\infty$ and every $n\in\{0,\dots,N-1\}$,~\eqref{eq:glauber_id} gives
+\[
+\langle e_n,\,U_{-\tau_N}N_\op U_{\tau_N}e_n\rangle = n + \frac{\tau_N^2}{N},
+\qquad
+\Var_{U_{\tau_N}e_n}(N_\op) = \frac{\tau_N^2}{N}\langle e_n, P_{\mathrm{mom}}^2 e_n\rangle = \frac{\tau_N^2(2n+1)}{N},
+\]
+since $\langle e_n, P_{\mathrm{mom}}e_n\rangle=0$ and $\langle e_n, P_{\mathrm{mom}}^2 e_n\rangle = \|(a^\dagger-a)e_n\|_2^2 = 2n+1$. By Chebyshev's inequality applied to the discrete distribution $m\mapsto|\langle e_m, U_{\tau_N}e_n\rangle|^2$ on $\N_0$, whenever $\tau_N > N$,
+\begin{equation}\label{eq:cheb_plat}
+\|P_N U_{\tau_N}e_n\|_2^2
+= \sum_{m=0}^{N-1}|\langle e_m, U_{\tau_N}e_n\rangle|^2
+\;\le\; \frac{\Var_{U_{\tau_N}e_n}(N_\op)}{\bigl(n+\tau_N^2/N - (N-1)\bigr)^2}
+\;\le\; \frac{2}{\bigl(\tau_N/N - N/\tau_N\bigr)^2}.
+\end{equation}
+Summing~\eqref{eq:cheb_plat} over $n=0,\dots,N-1$ yields $\frac{1}{N}\|P_N U_{\tau_N}P_N\|_\HS^2 \le 2(\tau_N/N - N/\tau_N)^{-2}\to 0$ as $\tau_N/N\to\infty$. Because $g$ is a polynomial of degree $d$, $\|[g(J),P_N]\|_\HS\le C_g$ uniformly in $N$ (supported on $\{N-d,\dots,N+d-1\}$), so commuting $g(J)$ past $P_N$ yields
+\[
+\|P_N g(J)U_{t_N+s}P_N\|_\HS \le \|g(J)P_N\|_\op\|P_N U_{t_N+s}P_N\|_\HS + \|[P_N,g(J)]\|_\HS = o(\sqrt{N}),
+\]
+and identically $\|P_N U_{-t_N}g(J)^* P_N\|_\HS=o(\sqrt{N})$. Cauchy--Schwarz then forces the second trace term to vanish as $N\to\infty$, completing Step~1 for all $c\in[0,\infty]$.
+\end{itemize}
+
+\emph{Step~2 (Vanishing pseudo-covariance for polynomials $g$).} Fix a polynomial $g$ and $s_1,s_2\in\R$, and put $t_1=t_N+s_1$, $t_2=t_N+s_2$. For $c\in[0,\infty)$, define \leavevmode\phantomsection\label{nt:Phir}$\Phi(r):=\Tr(P_N g(J)U_{t_1+r}Q_N U_{t_2-r}g(J)P_N)$ for $r\in[0,t_2]$. Then $\Phi(0)=\Cov(Z_N(g;t_1),\overline{Z_N(g;t_2)})$, while at $r=t_2$ we have
+\[
+|\Phi(t_2)| = \bigl|\Tr\bigl(Q_N g(J)P_N g(J)U_{t_1+t_2}Q_N\bigr)\bigr| \le \|Q_N g(J)P_N\|_1\|g(J)P_N\|_\op \le C_g
+\]
+uniformly in $N$ (as $Q_N g(J)P_N$ has rank $\le d$). Rewriting the middle factor as $U_{t_1+r}Q_N U_{t_2-r}=U_{t_1+t_2}\cdot U_{r-t_2}Q_N U_{t_2-r}$ and differentiating in $r$ gives
+\[
+\Phi'(r) = -i a_N\Bigl(\langle g(J)^* e_{N-1},\,U_{t_1+t_2}R_{t_1+r}\,g(J)e_N\rangle - \langle g(J)^* e_N,\,U_{t_1+t_2}R_{t_1+r}\,g(J)e_{N-1}\rangle\Bigr).
+\]
+Substituting $r=u t_2$ ($u\in[0,1]$): for every $u\in(0,1)$, $S_N^* R_{t_1+ut_2}g(J)e_N\to\Pi_{(1+u)c}g(J_{\mathrm{free}})\delta_0$ strongly by \cref{lem:glauber_heisenberg}(2), $S_N^* g(J)^* e_{N-1}\to g(J_{\mathrm{free}})^*\delta_{-1}$ strongly, and $S_N^* U_{t_1+t_2}S_N\xrightarrow{\mathrm{WOT}}0$ by \cref{lem:glauber_heisenberg}(3). Therefore $\Phi'(u t_2)\to 0$ pointwise for $u\in(0,1)$, with $|\Phi'(u t_2)|\le C_g$ uniformly; bounded convergence yields $\frac{1}{\alpha_N}\Phi(0)=\frac{\Phi(t_2)}{\alpha_N}-\frac{t_2}{\alpha_N}\int_0^1\Phi'(u t_2)\,du\to 0$. For $c=\infty$, expanding $Q_N=I-P_N$ gives
+\[
+\frac{1}{N}\Phi(0) = \frac{1}{N}\Tr\bigl(P_N g(J)^2 U_{t_1+t_2}P_N\bigr) - \frac{1}{N}\Tr\bigl(P_N g(J)U_{t_1}P_N U_{t_2}g(J)P_N\bigr).
+\]
+Commuting $g(J)^2$ and $g(J)$ past $P_N$ (at $O(1)$ Hilbert--Schmidt cost) and applying~\eqref{eq:cheb_plat} to $\|P_N U_{t_1+t_2}P_N\|_\HS$, $\|P_N U_{t_1}P_N\|_\HS$, and $\|P_N U_{t_2}P_N\|_\HS$ gives $\frac{1}{N}|\Phi(0)|=o(1)$ directly.
+
+\emph{Step~3 (Extension from polynomials to general $g$).} For any $N\times N$ GUE matrix $H_N$, the map from its $N^2$ i.i.d.\ standard real Gaussian coordinates to $\lambda_{\max}(H_N)$ is $N^{-1/2}$-Lipschitz (since $\|H_N\|_F^2=N^{-1}\|z\|_2^2$) with $\limsup_{N\to\infty}\E[\|H_N\|_\op]\le 2$. Fix $\delta_0=\min(\delta,1)$ when $c=0$ and $\delta_0=1$ when $c\in(0,\infty]$; Gaussian concentration yields, for all sufficiently large $N$,
+\begin{equation}\label{eq:gue_norm_tail}
+\Prob\Bigl(\|H_N\|_\op > 2 + \frac{\delta_0}{4} + u\Bigr) \;\le\; 2\exp\Bigl(-\frac{N u^2}{2}\Bigr) \qquad (u>0).
+\end{equation}
+Given $g\in C_b(\R)$ (with $g\in C^2([-2-\delta,2+\delta])$ when $c=0$) and $\varepsilon>0$, choose a smooth cutoff $\chi\in C_c^\infty(\R)$ with $\1_{[-2-\delta_0/2,\,2+\delta_0/2]}\le\chi\le\1_{(-2-\delta_0,\,2+\delta_0)}$ and a polynomial $q$ such that $\sup_{|x|\le 2+\delta_0}|g(x)-q(x)|\le\varepsilon$ (and for $c=0$, approximating $g$ in $C^2([-2-\delta_0,2+\delta_0])$ so $\|\chi(g-q)\|_{H^2(\R)}\le C\varepsilon$). Put $h_1:=\chi(g-q)$ and $h_2:=(1-\chi)(g-q)$. On $\{\|H_N\|_\op\le 2+\delta_0/2\}$, $Z_N(h_2;t)=0$ identically, while~\eqref{eq:gue_norm_tail} (which gives $\Prob(\|H_N\|_\op>2+\delta_0/2)\le 2e^{-N\delta_0^2/32}$) yields
+\begin{align*}
+\E\bigl[|Z_N(h_2;t)|^2\bigr]
+&\;\le\; N^2\,\E\biggl[\Bigl(\sup_{|x|\le\|H_N\|_\op}\bigl(|g(x)|+|q(x)|\bigr)\Bigr)^2\1_{\{\|H_N\|_\op>2+\delta_0/2\}}\biggr]\\
+&\;\le\; C_{g,q,\delta_0}\,N^2 e^{-N\delta_0^2/64} \;\to\; 0
+\end{align*}
+exponentially fast. For $h_1$:
+\begin{itemize}
+\item if $c\in(0,\infty]$, \cref{thm:linear_bound} gives $N^{-1}\Var Z_N(h_1;t)\le\|h_1\|_\infty^2\le\varepsilon^2$;
+\item if $c=0$, Fourier inversion $h_1(J)=(2\pi)^{-1}\int_\R\widehat{h}_1(\xi)e^{i\xi J}\,d\xi$, Minkowski's inequality, and \cref{thm:linear_bound} ($\|[e^{i\xi J},P_N]\|_\HS=\sqrt{2\Var Z_N(\xi)}\le\sqrt{2|\xi|}$) yield
+\begin{equation}\label{eq:H2_var}
+\sqrt{\Var X_{h_1}} = \frac{1}{\sqrt{2}}\|[h_1(J),P_N]\|_\HS
+\;\le\; \frac{1}{2\pi}\int_\R|\widehat{h}_1(\xi)|\sqrt{|\xi|}\,d\xi \;\le\; C\|h_1\|_{H^2(\R)} \;\le\; C'\varepsilon,
+\end{equation}
+so \cref{thm:linear_bound} gives $t_N^{-1}\Var Z_N(h_1;t_N)\le t_N^{-1}(C'\varepsilon)^2 + \varepsilon^2$.
+\end{itemize}
+Sending $N\to\infty$ and then $\varepsilon\downarrow 0$ extends Steps~1--2 to all admissible $g$, establishing~\eqref{eq:thm2_cov} and~\eqref{eq:Dc_law}.
+
+\emph{Step~4 (Gaussianity and tightness in $C([-S,S];\C)$).} For any $m\ge 3$ and any $s_1,\dots,s_m\in[-S,S]$, taking $f_r\in\{g e^{i(t_N+s_r)\cdot},\bar{g}e^{-i(t_N+s_r)\cdot}\}$ in \cref{lem:det_cumulants}(2) gives
+\[
+\bigl|\kappa_m\bigl(G_N^{\#}(s_1),\dots,G_N^{\#}(s_m)\bigr)\bigr|
+\;\le\; \frac{C_m\|g\|_\infty^{m-2}\max_r\Var Z_N(g;t_N+s_r)}{\alpha_N^{m/2}}
+= O\bigl(\alpha_N^{-(m-2)/2}\bigr) \;\to\; 0
+\]
+(where $G_N^{\#}\in\{G_N,\overline{G_N}\}$), so all joint cumulants of order $m\ge 3$ vanish and every finite-dimensional marginal converges to the circular complex Gaussian law~\eqref{eq:thm2_cov}. For tightness on $[-S,S]$, write $G_N(g;s_1)-G_N(g;s_2)=\alpha_N^{-1/2}(X_{w_{s_1,s_2}}-\E X_{w_{s_1,s_2}})$ where $w_{s_1,s_2}(x)=g(x)e^{it_N x}(e^{is_1 x}-e^{is_2 x})$. Splitting $w_{s_1,s_2}=\chi w_{s_1,s_2}+(1-\chi)w_{s_1,s_2}$ and using $|\partial_x^k(e^{is_1 x}-e^{is_2 x})|\le C_S|s_1-s_2|$ ($k=0,1,2$) on $[-2-\delta_0,2+\delta_0]$ together with \cref{thm:linear_bound},~\eqref{eq:gue_norm_tail}, and~\eqref{eq:H2_var} gives
+\[
+\E\bigl[|G_N(g;s_1)-G_N(g;s_2)|^2\bigr] \;\le\; C_{g,S,\delta_0}\,|s_1-s_2|^2
+\]
+uniformly in $N$ and $s_1,s_2\in[-S,S]$. Since the increment exponent $2>1$ on the one-dimensional interval $[-S,S]$, the Kolmogorov--Chentsov tightness criterion implies that $(G_N(g;\cdot))_{N\ge 1}$ is tight in $C([-S,S];\C)$, concluding the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:boltzmann_micro}]
+(1)~Fix $\beta\in\R$ and choose $\chi\in C_c^\infty(\R)$ with $\1_{[-2.5,2.5]}\le\chi\le\1_{[-3,3]}$. Put \leavevmode\phantomsection\label{nt:EN}$g_{\beta,\chi}(x):=\chi(x)e^{-\beta x}\in C_c^\infty(\R)$, which satisfies the hypotheses of \cref{thm:gue_process} for all $c\in[0,\infty]$. On the event $E_N:=\{\|H_N\|_\op\le 2.5\}$, $Z_N(\beta,t)=Z_N(g_{\beta,\chi};t)$ identically for all $t\in\R$. Because $g_{\beta,\chi}$ is smooth everywhere, applying~\eqref{eq:gue_norm_tail} with $\delta_0=0.4$ and $u=0.4$ (so $2+\delta_0/4+u=2.5$ and $u^2/2=0.08$) gives $\Prob(E_N^c)\le 2e^{-0.08 N}$, and the deterministic expectation difference obeys
+\[
+\sup_{t\in\R}\bigl|\E Z_N(\beta,t) - \E Z_N(g_{\beta,\chi};t)\bigr|
+\;\le\; N\,\E\bigl[e^{|\beta|\|H_N\|_\op}\1_{\{\|H_N\|_\op>2.5\}}\bigr]
+\;\le\; C_\beta N e^{-0.07 N} \;\to\; 0
+\]
+for large $N$. Hence $\sup_{s\in[-S,S]}|G_N(g_\beta;s)-G_N(g_{\beta,\chi};s)|\to 0$ in probability (in fact in $L^2$), transferring the $C([-S,S];\C)$ weak limit from $g_{\beta,\chi}$ to $g_\beta$. Evaluating $\widehat{\nu}_{0,g_\beta}(0)=\frac{1}{2\pi}\int_{-2}^2 e^{-2\beta x}\,dx = \frac{\sinh(4\beta)}{2\pi\beta}$ and $\widehat{\nu}_{\infty,g_\beta}(0)=\frac{1}{2\pi}\int_{-2}^2 e^{-2\beta x}\sqrt{4-x^2}\,dx = \frac{2}{\pi}\int_0^\pi e^{-4\beta\cos\theta}\sin^2\theta\,d\theta = \frac{I_1(4\beta)}{2\beta}$ gives~\eqref{eq:boltz_slope_plat}.
+
+(2)~Since $g_{E_0,\sigma}\in C_b(\R)\cap C^\infty(\R)$, \cref{thm:gue_process} applies directly. In the limiting spectral measure $d\nu_{c,g_{E_0,\sigma}}(x) = e^{-(x-E_0)^2/(2\sigma^2)}\min(\rho(x),c/(2\pi))\,dx$, the crossover $\rho(x)=c/(2\pi)$ at $x=E_0$ occurs precisely at $c=2\pi\rho(E_0)=\sqrt{4-E_0^2}$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_finite_temp_boltzmann_sff.pdf}
+\caption{Finite-temperature Boltzmann GUE SFF (\cref{cor:boltzmann_micro}(1)). (a)~Exact $N=90$ variance $\Var(\Tr e^{(-\beta+it)H})/N$ across $\beta\in\{0.0,0.3,0.6,1.0\}$ matching~\eqref{eq:nucg} (max errors $1.43\times 10^{-4}$ to $4.06\times 10^{-3}$). (b)~Exact ramp slope $\sinh(4\beta)/(2\pi\beta)$ and plateau height $I_1(4\beta)/(2\beta)$ verified to $55$ digits via \texttt{python-flint} ARB.}
+\label{fig:boltzmann}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_gaussian_filter_microcanonical.pdf}
+\caption{Microcanonical Gaussian energy-window SFF (\cref{cor:boltzmann_micro}(2), $g_{E_0,\sigma}(x)=\exp(-(x-E_0)^2/(4\sigma^2))$, $\sigma=0.25$). (a)~Normalized variance across $E_0\in\{0.0,1.0,1.5\}$ matching the local plateau onset $c_{\mathrm{loc}}(E_0)=\sqrt{4-E_0^2}\in\{2.00,1.73,1.32\}$ (max errors $1.27\times 10^{-4}$, $6.86\times 10^{-5}$, and $9.01\times 10^{-5}$). (b)~Wigner semicircle density $\rho(x)$ and the three Gaussian filter weights $|g(x)|^2 = \exp(-(x-E_0)^2/(2\sigma^2))$.}
+\label{fig:microcanonical}
+\end{figure}
+
+\section{Multi-cut Floquet--Bloch current identity and proof of \cref{thm:multicut} and \cref{cor:non_self_avg}}\label{sec:multicut}
+
+We first prove the exact single-cut ramp law on the two-sided $p$-periodic operator $J_{\mathrm{per}}$ on $\ell^2(\Z)$, and then transfer to $J^{(N)}$ via the Lieb--Robinson light cone and Duhamel's formula.
+
+\leavevmode\phantomsection\label{nt:floquet}Group $\Z$ into unit cells $m\in\Z$ of length $p$ by writing $n=mp+q$ ($q\in\{0,\dots,p-1\}$), shifted cyclically by $N\bmod p$ so that the cut between $N-1$ and $N$ sits between $(m=-1,q=p-1)$ and $(m=0,q=0)$ (shifting a $p$-periodic sequence cyclically conjugates $H(\phi)$ by a unitary cyclic permutation matrix with $\phi$-dependent phase factors, leaving every eigenvalue $x_r(\phi)$ and the spectrum $\Sigma$ invariant). Define the Floquet--Bloch unitary $\mathcal{U}_{\mathrm{FB}}:\ell^2(\Z)\to L^2(\T,\frac{d\phi}{2\pi};\C^p)$ by $(\mathcal{U}_{\mathrm{FB}}v)_q(\phi):=\sum_{m\in\Z}e^{-im\phi}v_{mp+q}$. Then $\mathcal{U}_{\mathrm{FB}}J_{\mathrm{per}}\mathcal{U}_{\mathrm{FB}}^*$ is multiplication by the $p\times p$ Hermitian matrix $H(\phi)$ with $H(\phi)_{q,q}=b_q^{\mathrm{per}}$, $H(\phi)_{q-1,q}=H(\phi)_{q,q-1}=a_q^{\mathrm{per}}$ ($1\le q\le p-1$), and corner couplings added at $H(\phi)_{p-1,0}=a_p^{\mathrm{per}}e^{i\phi}$, $H(\phi)_{0,p-1}=a_p^{\mathrm{per}}e^{-i\phi}$ (so for $p=2$, $H(\phi)_{0,1}=a_1^{\mathrm{per}}+a_2^{\mathrm{per}}e^{-i\phi}$ and $H(\phi)_{1,0}=\overline{H(\phi)_{0,1}}$; for $p=1$, $H(\phi)=b_0^{\mathrm{per}}+2a_1^{\mathrm{per}}\cos\phi$). Its $\phi$-derivative is the exact single-cut current operator
+\begin{equation}\label{eq:dH_dphi}
+\partial_\phi H(\phi) = i a_p^{\mathrm{per}}\bigl(e^{i\phi}|\mathbf{e}_{p-1}\rangle\langle\mathbf{e}_0| - e^{-i\phi}|\mathbf{e}_0\rangle\langle\mathbf{e}_{p-1}|\bigr),
+\end{equation}
+where $\{\mathbf{e}_0,\dots,\mathbf{e}_{p-1}\}$ is the canonical basis of $\C^p$. By classical Floquet--Bloch theory for $p$-periodic Jacobi matrices~\cite{Simon11}, $H(-\phi)=\overline{H(\phi)}$ has $p$ analytic eigenvalue branches $x_1(\phi)<\cdots<x_p(\phi)$ on $(0,\pi)$ (strictly monotone on $(0,\pi)$ and $(-\pi,0)$, even in $\phi$, with $x_r'(\phi)\neq 0$ for all $\phi\in\T\setminus\{0,\pm\pi\}$) and normalized eigenvectors $\psi_r(\phi)\in\C^p$ such that each band $r$ traverses $I_r=[\alpha_r,\beta_r]$ exactly once with $x_r'(\phi)>0$ (either on $(0,\pi)$ or on $(-\pi,0)$). By the Hellmann--Feynman theorem,
+\begin{equation}\label{eq:hellmann_feynman}
+\frac{dx_r(\phi)}{d\phi} = \langle\psi_r(\phi),\,\partial_\phi H(\phi)\,\psi_r(\phi)\rangle
+= i a_p^{\mathrm{per}}\bigl(e^{i\phi}\overline{\psi_{r,p-1}(\phi)}\psi_{r,0}(\phi) - e^{-i\phi}\overline{\psi_{r,0}(\phi)}\psi_{r,p-1}(\phi)\bigr).
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_multicut_2periodic_ramp.pdf}
+\caption{Cut-phase independence on a $2$-cut slowly drifting Jacobi ensemble (\cref{thm:multicut}). (a)~Normalized ramp variance $\Var Z_N(t)/t$ for even cut $N=300$ ($a_N=0.45$) and odd cut $N=301$ ($a_N=1.00$), both converging to the identical bandwidth slope $|\Sigma|/(2\pi)=0.2865$ ($0.2864$ and $0.2866$ at $t=48$). (b)~Two-band Floquet dispersion $x_r(\phi)$ with bands $[-1.45,-0.55]$ and $[0.55,1.45]$ separated by the spectral gap $(-0.55,0.55)$.}
+\label{fig:multicut_p2}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:multicut}]
+\emph{Step~1 (Exact periodic ballistic projection and single-cut current).} Let \leavevmode\phantomsection\label{nt:Mcell}$M_{\mathrm{cell}}$ be the cell-position operator $(M_{\mathrm{cell}}v)_{mp+q}=m v_{mp+q}$ on $\ell^2(\Z)$ and $P_{\mathrm{cell}}:=\1_{(-\infty,0)}(M_{\mathrm{cell}})$ the half-line projection onto $m<0$. Under $\mathcal{U}_{\mathrm{FB}}$, $M_{\mathrm{cell}}$ corresponds to $i\partial_\phi$, so for $U_t^{\mathrm{per}}:=e^{itJ_{\mathrm{per}}}$, the self-adjoint rescaled operator \leavevmode\phantomsection\label{nt:At}$A_t := \mathcal{U}_{\mathrm{FB}}\bigl(t^{-1}U_{-t}^{\mathrm{per}}M_{\mathrm{cell}}U_t^{\mathrm{per}}\bigr)\mathcal{U}_{\mathrm{FB}}^*$ acts as
+\[
+A_t = \frac{i\partial_\phi}{t} + \frac{i}{t}e^{-itH(\phi)}\partial_\phi\bigl(e^{itH(\phi)}\bigr).
+\]
+Let \leavevmode\phantomsection\label{nt:calD}$\mathcal{D}$ be the dense subspace of smooth $\C^p$-valued functions supported away from $\{0,\pm\pi\}$ (where the eigenbasis $\{\psi_r(\phi)\}$ is smooth). Then $\mathcal{D}\subset\Dom(A_t)$ for every $t>0$, and because $\partial_\phi(e^{itx_r(\phi)}\psi_r(\phi))=itx_r'(\phi)e^{itx_r(\phi)}\psi_r(\phi)+e^{itx_r(\phi)}\psi_r'(\phi)$, we have $(A_t - A_\infty)\psi\to 0$ in $L^2$ for every $\psi\in\mathcal{D}$, where $A_\infty = -\sum_{r=1}^p x_r'(\phi)|\psi_r(\phi)\rangle\langle\psi_r(\phi)|$ is bounded self-adjoint and preserves $\mathcal{D}$. For every $z\in\C\setminus\R$, $(A_\infty - z)\mathcal{D}=\mathcal{D}$ is dense in $L^2(\T;\C^p)$, and for every $\psi\in\mathcal{D}$ the resolvent identity gives
+\[
+\bigl\|(A_t - z)^{-1}(A_\infty - z)\psi - \psi\bigr\|_2
+= \bigl\|(A_t - z)^{-1}(A_\infty - A_t)\psi\bigr\|_2
+\;\le\; |\operatorname{Im} z|^{-1}\|(A_\infty - A_t)\psi\|_2 \;\to\; 0.
+\]
+Since $\|(A_t - z)^{-1}\|_\op\le|\operatorname{Im} z|^{-1}$ uniformly in $t$, it follows that $(A_t - z)^{-1}\xrightarrow{\mathrm{SOT}}(A_\infty - z)^{-1}$ as $t\to\infty$. Because $\{x_r'(\phi)=0\}=\{0,\pm\pi\}$ has measure zero, strong resolvent convergence~\cite[Theorem~VIII.24(b)]{ReedSimon80} yields
+\begin{equation}\label{eq:Rper_sot}
+R_t^{\mathrm{per}} := U_{-t}^{\mathrm{per}}P_{\mathrm{cell}}U_t^{\mathrm{per}}
+\;\xrightarrow{\;\mathrm{SOT}\;}\;
+\Pi_+ := \mathcal{U}_{\mathrm{FB}}^*\Bigl(\sum_{r=1}^p \1_{\{x_r'(\phi)>0\}}\,|\psi_r(\phi)\rangle\langle\psi_r(\phi)|\Bigr)\mathcal{U}_{\mathrm{FB}} \qquad (t\to\infty).
+\end{equation}
+Now evaluate the periodic single-cut derivative for any bounded $g$ at the cut $(\delta_{-1},\delta_0)$ (where $(\mathcal{U}_{\mathrm{FB}}\delta_0)(\phi)=\mathbf{e}_0$ and $(\mathcal{U}_{\mathrm{FB}}\delta_{-1})(\phi)=e^{i\phi}\mathbf{e}_{p-1}$):
+\begin{align}
+&\lim_{t\to\infty}\bigl(-i a_p^{\mathrm{per}}\bigr)\Bigl(\langle g(J_{\mathrm{per}})\delta_{-1},R_t^{\mathrm{per}}g(J_{\mathrm{per}})e^{isJ_{\mathrm{per}}}\delta_0\rangle - \langle g(J_{\mathrm{per}})\delta_0,R_t^{\mathrm{per}}g(J_{\mathrm{per}})e^{isJ_{\mathrm{per}}}\delta_{-1}\rangle\Bigr)\nonumber\\
+&\quad = \sum_{r=1}^p\int_{-\pi}^{\pi}\frac{d\phi}{2\pi}\,\1_{\{x_r'(\phi)>0\}}\,|g(x_r(\phi))|^2 e^{isx_r(\phi)}\,\bigl(-i a_p^{\mathrm{per}}\bigr)\bigl(e^{-i\phi}\overline{\psi_{r,0}}\psi_{r,p-1}-e^{i\phi}\overline{\psi_{r,p-1}}\psi_{r,0}\bigr)\nonumber\\
+&\quad = \sum_{r=1}^p\int_{\{x_r'(\phi)>0\}}|g(x_r(\phi))|^2 e^{isx_r(\phi)}\,x_r'(\phi)\,\frac{d\phi}{2\pi}
+= \frac{1}{2\pi}\sum_{r=1}^p\int_{\alpha_r}^{\beta_r}|g(x)|^2 e^{isx}\,dx = \widehat{\nu}_{\Sigma,g}(s),\label{eq:per_slope}
+\end{align}
+where the penultimate equality uses~\eqref{eq:hellmann_feynman} and the change of variables $x=x_r(\phi)$ on the unique monotone interval where $x_r'(\phi)>0$.
+
+\emph{Step~2 (Lieb--Robinson light cone and Duhamel transfer from $J_{\mathrm{per}}$ to $J^{(N)}$).} For any Jacobi operator $J$ with $\|J\|_\op\le M_J$, expanding $e^{irJ}e_N = \sum_{k=0}^\infty\frac{(ir)^k}{k!}J^k e_N$ and noting that $J^k e_N$ is supported on $\{m:|m-N|\le k\}$ gives, for $x:=M_J r\le L$ (using $(x/L)^k\le(x/L)^L$ for all $k\ge L$ and $\sum_{k=L}^\infty L^k/k!\le e^L$),
+\begin{equation}\label{eq:LR_proof}
+\bigl\|\1_{|m-N|>L}\,e^{irJ}e_N\bigr\|_2 \;\le\; \sum_{k=L+1}^\infty\frac{x^k}{k!} \;\le\; \Bigl(\frac{x}{L}\Bigr)^L\sum_{k=L}^\infty\frac{L^k}{k!} \;\le\; \Bigl(\frac{eM_J r}{L}\Bigr)^L \qquad (L\ge M_J r),
+\end{equation}
+which in particular proves~\eqref{eq:lieb_robinson} for all $L\ge eM_J r$. For any $r\in[0,2t_N+2S]$ with $L_r:=\lceil 4e M_J r + \log(t_N+2)\rceil$ (so $L_r + d \le C_{\mathrm{LR}}t_N + \log t_N + K$ for $C_{\mathrm{LR}}=8e M_J$ and $K=K(d,S,M_J)$, and $L_r<N/2$ once $c_0<(16eM_J)^{-1}$), comparing $S_N^* U_r S_N\delta_k$ with $U_r^{\mathrm{per}}\delta_k$ (for fixed $|k|\le d$) by Duhamel's formula gives
+\begin{equation}\label{eq:duhamel_U}
+\bigl\|(S_N^* U_r S_N - U_r^{\mathrm{per}})\delta_k\bigr\|_2
+\;\le\; \int_0^r \bigl\|(S_N^* J^{(N)}S_N - J_{\mathrm{per}})U_u^{\mathrm{per}}\delta_k\bigr\|_2\,du
+\;\le\; 3r\,\delta_N(L_r+|k|) + C_{M_J}\,r\,e^{-c' L_r}.
+\end{equation}
+Since $S_N^* P_N S_N = P_{\mathrm{cell}}$ on $\ell^2(\Z_{\ge -N})$ and both $U_r^{\mathrm{per}}\delta_k$ and $S_N^* U_r S_N\delta_k$ have tails at most $e^{-c' L_r}$ outside $\{m:|m|\le L_r\}$ (with $L_r<N/2$), comparing $\langle S_N^* U_r S_N\delta_j,\, S_N^* P_N S_N\, S_N^* U_r S_N\delta_k\rangle$ with $\langle U_r^{\mathrm{per}}\delta_j,\, P_{\mathrm{cell}}\, U_r^{\mathrm{per}}\delta_k\rangle$ via~\eqref{eq:duhamel_U} yields, for all $|j|,|k|\le d$ and all $r\in[0,2t_N+2S]$,
+\begin{equation}\label{eq:duhamel_R}
+\bigl|\bigl\langle\delta_j,\,(S_N^* R_r S_N - R_r^{\mathrm{per}})\delta_k\bigr\rangle\bigr|
+\;\le\; 6r\,\delta_N(L_r+d) + 2C_{M_J}\,r\,e^{-c' L_r}.
+\end{equation}
+Substituting~\eqref{eq:duhamel_R} into~\eqref{eq:Fg_deriv} for any polynomial $g$ of degree $d$ (using $g(J^{(N)})e_{N-1}=S_N g(J_{\mathrm{per}})\delta_{-1} + O(\delta_N(d))$ and similarly for $g(J^{(N)})U_s e_N$ via~\eqref{eq:duhamel_U}) and averaging over $r\in[0,t_N]$ yields, by~\eqref{eq:per_slope} and $t_N\delta_N(C_{\mathrm{LR}}t_N+\log t_N+K)\to 0$,
+\[
+\frac{1}{t_N}\Cov\bigl(Z_N(g;t_N+s),Z_N(g;t_N)\bigr) \;\to\; \hat{\nu}_{\Sigma,g}(s).
+\]
+For the pseudo-covariance $\Phi(0)=\Cov(Z_N(g;t_N+s_1),\overline{Z_N(g;t_N+s_2)})$, the identical Duhamel reduction of Step~2 of \cref{thm:gue_process} writes
+\[
+\langle g(J)^* e_{N-1}, U_{t_1+t_2}R_{t_1+ut_2}g(J)e_N\rangle = \langle U_{u t_2 - t_2}g(J)^* e_{N-1},\, P_N\, U_{t_1+u t_2}g(J)e_N\rangle
+\]
+(with propagation times $|u t_2-t_2|\le t_N+S$ and $t_1+u t_2\le 2t_N+2S$), so~\eqref{eq:duhamel_U} reduces $\Phi'(u t_2)$ up to $o(1)$ to
+\[
+-i a_p^{\mathrm{per}}\Bigl(\langle g(J_{\mathrm{per}})^*\delta_{-1},\,U_{t_1+t_2}^{\mathrm{per}}R_{t_1+ut_2}^{\mathrm{per}}g(J_{\mathrm{per}})\delta_0\rangle - \langle g(J_{\mathrm{per}})^*\delta_0,\,U_{t_1+t_2}^{\mathrm{per}}R_{t_1+ut_2}^{\mathrm{per}}g(J_{\mathrm{per}})\delta_{-1}\rangle\Bigr).
+\] Because $J_{\mathrm{per}}$ has purely absolutely continuous spectrum ($x_r'(\phi)\neq 0$ a.e.), the Riemann--Lebesgue lemma gives $U_{t_1+t_2}^{\mathrm{per}}\xrightarrow{\mathrm{WOT}}0$ as $t_N\to\infty$, forcing $t_N^{-1}\Phi(0)\to 0$.
+
+\emph{Step~3 (Extension to $g\in C^2(\R)$, Gaussianity, and tightness).} Because $\|J^{(N)}\|_\op\le M_J$, every eigenvalue lies deterministically in $[-M_J,M_J]$. Given $g\in C^2(\R)$ and $\varepsilon>0$, choose a polynomial $q$ approximating $g$ in $C^2([-M_J-1,M_J+1])$ and a smooth cutoff $\chi$ with $\chi\equiv 1$ on $[-M_J,M_J]$ and $\supp\chi\subset[-M_J-1,M_J+1]$ so $\|\chi(g-q)\|_{H^2(\R)}\le C\varepsilon$. Then~\eqref{eq:H2_var} and \cref{thm:linear_bound} give $t_N^{-1}\Var Z_N(g-q;t_N)\le t_N^{-1}(C'\varepsilon)^2 + M_J\varepsilon^2$, transferring both the covariance and vanishing pseudo-covariance to all $g\in C^2(\R)$. Finally, \cref{lem:det_cumulants}(2) kills all cumulants of order $m\ge 3$ at rate $O(t_N^{-(m-2)/2})$, while~\eqref{eq:H2_var} and \cref{thm:linear_bound} give the second-moment increment bound $\E[|G_N(g;s_1)-G_N(g;s_2)|^2]\le C_{g,S,M_J}|s_1-s_2|^2$, yielding tightness and weak convergence in $C([-S,S];\C)$ by Kolmogorov--Chentsov.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_multicut_3periodic_beats.pdf}
+\caption{Three-cut inter-band beat autocorrelations (\cref{thm:multicut}, $p=3$, $N=240$, $t=36$). (a)~Real and imaginary parts of $\Cov(G_N(s),G_N(0))$ matching $\frac{1}{2\pi}\sum_{r=1}^3\int_{I_r}e^{isx}\,dx$ (max err $8.33\times 10^{-3}$); the nonzero imaginary part reflects asymmetric band placement. (b)~The three Floquet bands $I_1=[-1.69,-1.35]$, $I_2=[-0.07,0.97]$, $I_3=[1.08,1.77]$ with total bandwidth $|\Sigma|=2.082$ and slope $0.3314$.}
+\label{fig:multicut_p3}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig08_multicut_filtered_boltzmann.pdf}
+\caption{Thermal suppression of inter-band beats on the $2$-cut ramp ($N=240$, \cref{cor:non_self_avg}(2)). Exact normalized autocorrelation modulus $|\Cov(G_N(s),G_N(0))|/\Var G_N(0)$ versus~\eqref{eq:multicut_boltz} across $\beta\in\{0.0,0.6,1.4\}$ (max errors $0.014,0.015,0.018$).}
+\label{fig:multicut_boltz}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_heisenberg_projection_floquet.pdf}
+\caption{Direct verification of the two operator-theoretic mechanisms. (a)~Strong convergence of the GUE Heisenberg projection $(U_{-t}P_N U_t)_{N+k,N}$ ($N=180$) to the Fourier coefficients of $\Pi_c=\mathbf{1}_{\{2\sin\theta>c\}}$ at $c=0.5$ (max complex error $6.84\times 10^{-3}$) and $c=1.0$ (max complex error $2.63\times 10^{-3}$; \cref{lem:glauber_heisenberg}(2)). (b)~Exact agreement between the Floquet group velocity $dx_2(\phi)/d\phi$ and the single-cut current~\eqref{eq:hellmann_feynman} shown for the $p=2$ upper band (the quoted max error $7.87\times 10^{-9}$ is the maximum across all bands for $p\in\{2,3,4\}$).}
+\label{fig:heisenberg_hf}
+\end{figure}
+
+\begin{proof}[Proof of \cref{cor:non_self_avg}]
+(1)~At any fixed $s\in\R$, $G_N(g;s)\Rightarrow G(s)\sim\mathcal{CN}(0,M_\nu)$, where $\operatorname{Re}G(s)$ and $\operatorname{Im}G(s)$ are i.i.d.\ $\mathcal{N}(0,M_\nu/2)$. Therefore $|G(s)|^2/M_\nu = \frac{1}{2}(Z_1^2+Z_2^2)\sim\Exp(1)$ with mean $1$ and variance $1$. For the variance limit, the exact fourth-cumulant identity for any centered complex random variable gives
+\[
+\E\bigl[|G_N(g;s)|^4\bigr] = \kappa_4\bigl(G_N(g;s),\overline{G_N(g;s)},G_N(g;s),\overline{G_N(g;s)}\bigr) + 2\bigl(\E|G_N(g;s)|^2\bigr)^2 + \bigl|\E\bigl[G_N(g;s)^2\bigr]\bigr|^2.
+\]
+By \cref{lem:det_cumulants}(2) (with the smooth cutoff $\chi$ and~\eqref{eq:gue_norm_tail} in the uncut Boltzmann case, where $\E[|G_N(g_\beta;s)-G_N(g_{\beta,\chi};s)|^4]=O(e^{-cN})$), the fourth cumulant satisfies $\kappa_4=O(\alpha_N^{-1})\to 0$, while $\E|G_N(g;s)|^2\to M_\nu$ and $\E[G_N(g;s)^2]\to 0$. Hence $\E|G_N(g;s)|^4\to 2M_\nu^2$ and $\Var(|G_N(g;s)|^2)=\E|G_N(g;s)|^4-(\E|G_N(g;s)|^2)^2\to M_\nu^2$, proving~\eqref{eq:exp1}.
+
+(2)~Integrating $e^{(-2\beta+is)x}$ over each band $[\alpha_r,\beta_r]$ in~\eqref{eq:thm3_cov} gives~\eqref{eq:multicut_boltz} directly; dividing by the dominant lowest-band weight $e^{-2\beta\alpha_1}$ shows that band $r\ge 2$ contributes $O(e^{-2\beta(\alpha_r-\alpha_1)})$ as $\beta\to+\infty$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_cumulant_decay_gaussianity.pdf}
+\caption{Exact determinantal fourth-cumulant vanishing and circular complex Gaussianity (\cref{lem:det_cumulants}(2), \cref{thm:quantitative}(1)). (a)~Normalized fourth cumulant $|\kappa_4|/\kappa_2^2$ across $N\in\{12,20,32,48\}$ for GUE ramp, GUE plateau (matching $1/N$ to $15$ digits: $0.02083$ at $N=48$), and $2$-cut periodic ramp (which oscillates with $N$ while remaining small). (b)~Standardized real and imaginary parts of $G_N(0)$ across $2500$ GUE samples ($N=48,t=14$) matching $\mathcal{N}(0,1)$.}
+\label{fig:cumulants}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_sff_non_self_averaging_exp.pdf}
+\caption{Empirical demonstration of universal non-self-averaging (\cref{cor:non_self_avg}(1)) from $2500$ independent $48\times 48$ GUE matrices at $t=14$. Normalized connected SFF $|G_N(0)|^2/\E|G_N(0)|^2$ matches $\Exp(1)$ at both infinite temperature ($\beta=0$, Kolmogorov--Smirnov statistic $0.0127$) and finite temperature ($\beta=0.5$, KS statistic $0.0115$).}
+\label{fig:exp_nonself}
+\end{figure}
+
+\section{Windowed cooling, unique thermal reversal, and proof of \cref{thm:window_cooling,thm:quantitative,cor:finite_N_window}}\label{sec:cooling}
+
+\begin{proof}[Proof of \cref{thm:window_cooling}]
+(1)~Since $G(\cdot)$ is circular complex Gaussian ($\E[G(s_1)G(s_2)]=0$), Wick's / Isserlis's theorem gives $\Cov(|G(s_1)|^2,|G(s_2)|^2) = |\E[G(s_1)\overline{G(s_2)}]|^2 = |\widehat{\nu}(s_1-s_2)|^2$. Integrating against $D^{-2}\varphi(s_1/D)\varphi(s_2/D)$ over $[0,D]^2$ and substituting $s_1=Du$, $s_2=Du-\tau$ yields
+\begin{equation}\label{eq:D_var_exact}
+D\cdot\Var\bigl(\bar{S}_D(\varphi)\bigr) = \int_\R \Phi_\varphi\!\Bigl(\frac{\tau}{D}\Bigr)\,|\widehat{\nu}(\tau)|^2\,d\tau,
+\qquad
+\Phi_\varphi(v) := \int_\R \varphi(u)\1_{[0,1]}(u)\,\varphi(u-v)\1_{[0,1]}(u-v)\,du.
+\end{equation}
+Because $\varphi\1_{[0,1]}\in L^2(\R)$, its autocorrelation $\Phi_\varphi$ is continuous on $\R$ with $|\Phi_\varphi(v)|\le\Phi_\varphi(0)=\|\varphi\|_{L^2([0,1])}^2$ for all $v\in\R$. Moreover, since $\phi_\nu\in L^1(\R)\cap L^2(\R)$, Plancherel's theorem gives $\int_\R|\widehat{\nu}(\tau)|^2\,d\tau = 2\pi\int_\R\phi_\nu(x)^2\,dx < \infty$. Applying dominated convergence to~\eqref{eq:D_var_exact} as $D\to\infty$ and dividing by $(\E\bar{S}_D(\varphi))^2 = M_\nu^2 = (\int_\R\phi_\nu(x)\,dx)^2$ establishes~\eqref{eq:cooling_law}.
+
+(2)~For the Boltzmann GUE ramp, $\phi_\nu(x)=\frac{e^{-2\beta x}}{2\pi}\1_{[-2,2]}(x)$ has $\int_{-2}^2\phi_\nu(x)\,dx=\frac{\sinh(4\beta)}{2\pi\beta}$ and $\int_{-2}^2\phi_\nu(x)^2\,dx=\frac{1}{4\pi^2}\int_{-2}^2 e^{-4\beta x}\,dx=\frac{\sinh(8\beta)}{8\pi^2\beta}$; substituting into~\eqref{eq:cooling_law} with $\|\varphi\|_2^2=1$ and $\sinh(8\beta)=2\sinh(4\beta)\cosh(4\beta)$ yields
+\[
+2\pi\frac{\sinh(8\beta)/(8\pi^2\beta)}{\sinh^2(4\beta)/(4\pi^2\beta^2)} = 2\pi\beta\coth(4\beta).
+\]
+For the Boltzmann GUE plateau, $\phi_\nu(x)=\frac{e^{-2\beta x}\sqrt{4-x^2}}{2\pi}\1_{[-2,2]}(x)$ has $\int_{-2}^2\phi_\nu(x)\,dx=\frac{I_1(4\beta)}{2\beta}$, while integrating by parts twice gives
+\[
+\int_{-2}^2 (4-x^2)e^{-4\beta x}\,dx = \frac{8\beta\cosh(8\beta)-\sinh(8\beta)}{16\beta^3},
+\]
+whence $\int_{-2}^2\phi_\nu(x)^2\,dx = \frac{8\beta\cosh(8\beta)-\sinh(8\beta)}{64\pi^2\beta^3}$, and~\eqref{eq:cooling_law} yields the second identity of~\eqref{eq:boltz_rv}. Taking $\beta\to 0$ gives $2\pi\beta\coth(4\beta)\to\pi/2$ and $\frac{8\beta\cosh(8\beta)-\sinh(8\beta)}{8\pi\beta I_1(4\beta)^2}\to\frac{16}{3\pi}$ (ratio $\frac{32}{3\pi^2}\approx 1.080759>1$). As $\beta\to\infty$, using $I_1(4\beta)\sim e^{4\beta}/\sqrt{8\pi\beta}$ gives $D\cdot\RV_{\mathrm{ramp}}(\beta;D)\sim 2\pi\beta$ versus $D\cdot\RV_{\mathrm{plat}}(\beta;D)\sim 4\beta$ (ratio $\pi/2\approx 1.5708$).
+
+To prove uniqueness of the crossover root $\beta_*>0$, set \leavevmode\phantomsection\label{nt:frev}$f_{\mathrm{rev}}(\beta):=2\pi\beta\coth(4\beta)-\frac{8\beta\cosh(8\beta)-\sinh(8\beta)}{8\pi\beta I_1(4\beta)^2}$ and $x=4\beta>0$. Clearing the strictly positive denominator $8\pi\beta\sinh(4\beta)I_1(4\beta)^2$ gives $\sgn f_{\mathrm{rev}}(\beta)=\sgn F(x)$, where
+\[
+F(x) := \pi^2 A(x) - B(x), \quad A(x)=x^2\cosh(x)\,I_1(x)^2, \quad B(x)=\sinh(x)\bigl(2x\cosh(2x)-\sinh(2x)\bigr).
+\]
+Expanding $B(x)=x\sinh(3x)-x\sinh(x)-\frac{1}{2}\cosh(3x)+\frac{1}{2}\cosh(x)=\sum_{m=2}^\infty b_m x^{2m}$ gives
+\[
+(2m)!\,b_m = \frac{(4m-3)3^{2m-1}-(4m-1)}{2} \qquad (m\ge 2).
+\]
+For $A(x)$, the Cauchy product of $I_1(x)=\sum_{j=0}^\infty\frac{(x/2)^{2j+1}}{j!(j+1)!}$ together with Vandermonde's identity yields
+\[
+I_1(x)^2 = \sum_{n=1}^\infty\frac{n}{n+1}\,\frac{4^n w_n^2}{(2n)!}\,x^{2n}, \qquad w_n := 4^{-n}\binom{2n}{n}.
+\]
+Multiplying by $x^2\cosh(x)$ gives $A(x)=\sum_{m=2}^\infty a_m x^{2m}$ with
+\[
+(2m)!\,a_m = 2m(2m-1)\sum_{n=1}^{m-1}\binom{2m-2}{2n}\frac{n}{n+1}\,4^n w_n^2.
+\]
+The sequence $u_n=(n+\frac{1}{2})w_n^2$ satisfies $u_{n+1}/u_n=(2n+3)(2n+1)/(2n+2)^2<1$ and $\lim_{n\to\infty}u_n=1/\pi$ (Wallis's product), so $w_n^2>(\pi(n+\frac{1}{2}))^{-1}$ for every $n\ge 1$. Since $\frac{2n}{(n+1)(2n+1)}\binom{2m-2}{2n}\cdot 2m(2m-1)=4n\binom{2m}{2n+2}$ and $4n\cdot 4^n=n\cdot 2^{2n+2}$, substituting $k=2n+2$ yields
+\[
+(2m)!\,\pi^2 a_m \;>\; \pi\sum_{n=1}^{m-1} n\binom{2m}{2n+2}2^{2n+2}
+= \frac{\pi}{2}\sum_{\substack{k=4\\ k\text{ even}}}^{2m}(k-2)\binom{2m}{k}2^k
+= \frac{\pi}{2}\bigl((2m-3)3^{2m-1}+2m+1\bigr).
+\]
+Therefore $F(x)=\sum_{m=2}^\infty d_m x^{2m}$ ($d_m=\pi^2 a_m-b_m$) has $d_2=\pi^2/4-8/3<0$, while for every $m\ge 3$,
+\[
+2(2m)!\,d_m \;>\; \bigl(\pi(2m-3)-(4m-3)\bigr)3^{2m-1}+\pi(2m+1)+(4m-1) \;\ge\; 3(\pi-3)3^{2m-1}+7\pi+11 \;>\; 0.
+\]
+Hence $F(x)/x^4 = d_2 + \sum_{m=3}^\infty d_m x^{2m-4}$ is strictly increasing on $(0,\infty)$ from $d_2<0$ to $+\infty$, proving that $f_{\mathrm{rev}}$ has a unique positive root $\beta_*\in(0,\infty)$ with $f_{\mathrm{rev}}(\beta)<0$ on $(0,\beta_*)$ and $f_{\mathrm{rev}}(\beta)>0$ on $(\beta_*,\infty)$. Evaluating $f_{\mathrm{rev}}$ in $55$-digit ball arithmetic (\texttt{python-flint} ARB) certifies $f_{\mathrm{rev}}(0.1753964214)<0<f_{\mathrm{rev}}(0.1753964234)$, isolating $\beta_*\in[0.1753964214,\,0.1753964234]$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_window_averaging_cooling_law.pdf}
+\caption{Time-windowed SFF $1/D$ cooling and the thermal plateau-vs.-ramp reversal (\cref{thm:window_cooling}). (a)~Exact double-integral relative variance $\RV_{\mathrm{ramp}}(\beta;D)$ versus window length $D$ across $\beta\in\{0.0,0.5,1.0,1.5\}$, confirming thermal amplification $2\pi\beta\coth(4\beta)/D$. (b)~Exact asymptotic $D\to\infty$ scaled relative variance limits~\eqref{eq:boltz_rv} on ramp versus plateau, crossing at the ARB-certified reversal point $\beta_*=0.17539642\ldots$.}
+\label{fig:cooling_reversal}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig13_optimal_boxcar_window_comparison.pdf}
+\caption{Flat boxcar averaging window optimality (\cref{rem:boxcar}). Exact variance ratio $D\cdot\RV(\varphi;D)/(\pi/2)$ versus window length $D$ for flat boxcar ($\|\varphi\|_2^2=1.000$), half-cosine ($\pi^2/8\approx 1.234$), triangular ($4/3\approx 1.333$), and Hann ($3/2=1.500$) kernels, approaching the asymptotic horizontal ceilings ($0.974,1.215,1.311,1.473$ at $D=40$).}
+\label{fig:boxcar_opt}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:quantitative} and \cref{cor:finite_N_window}]
+Part~(1) of \cref{thm:quantitative} is \cref{lem:det_cumulants}(2), and~\eqref{eq:lieb_robinson} was proved in~\eqref{eq:LR_proof}. For~\eqref{eq:duhamel_rate}, let $\Var^{\mathrm{per}}(t):=\Tr(P_{\mathrm{cell}}U_t^{\mathrm{per}}Q_{\mathrm{cell}}U_{-t}^{\mathrm{per}}P_{\mathrm{cell}})$ be the exact periodic single-cut variance, and let $B_t(m):=\int_{-\pi}^\pi e^{im\phi}e^{itH(\phi)}\frac{d\phi}{2\pi}\in\C^{p\times p}$ be the $m$-cell propagation block of $U_t^{\mathrm{per}}$. Because $H(-\phi)=\overline{H(\phi)}$ gives $\|B_t(-m)\|_\HS=\|B_t(m)\|_\HS$,
+\begin{equation}\label{eq:exact_per_var}
+2\Var^{\mathrm{per}}(t) = 2\sum_{m=1}^\infty m\,\|B_t(m)\|_\HS^2 = \sum_{m\in\Z}|m|\,\|B_t(m)\|_\HS^2
+= \frac{1}{4\pi^2}\iint_{\T^2}\frac{\|e^{itH(\phi)}-e^{itH(\psi)}\|_\HS^2}{4\sin^2\bigl(\frac{\phi-\psi}{2}\bigr)}\,d\phi\,d\psi,
+\end{equation}
+where the last equality is the exact Douglas $H^{1/2}(\T)$ identity (verified on each Fourier mode $e^{im\phi}$ via $\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\sin^2(mu/2)}{\sin^2(u/2)}\,du=|m|$). Substituting $\psi=\phi-u$ and splitting into $|u|\ge\delta$ and $|u|<\delta$ with $\delta=t^{-1/2}$ (for $t\ge 4$):
+\begin{itemize}
+\item On $|u|\ge\delta$, $\|e^{itH(\phi)}-e^{itH(\phi-u)}\|_\HS^2\le 4p$ and $4\sin^2(u/2)\ge\frac{4}{\pi^2}u^2$ bound the contribution to $\Var^{\mathrm{per}}(t)/t$ by $C p/(t\delta)=C p\,t^{-1/2}$.
+\item On $|u|<\delta$, since the $p$ bands have open spectral gaps $\Delta_{\mathrm{gap}}>0$ (or $p=1$), the spectral projections \leavevmode\phantomsection\label{nt:Prphi}$P_r(\phi):=|\psi_r(\phi)\rangle\langle\psi_r(\phi)|$ and eigenvalues $x_r(\phi)$ are $C^\infty$ on $\T$ with uniformly bounded derivatives. Writing
+\[
+e^{itH(\phi)}-e^{itH(\phi-u)} = \sum_{r=1}^p\bigl(e^{itx_r(\phi)}-e^{itx_r(\phi-u)}\bigr)P_r(\phi) + \sum_{r=1}^p e^{itx_r(\phi-u)}\bigl(P_r(\phi)-P_r(\phi-u)\bigr),
+\]
+using $\|P_r(\phi)-P_r(\phi-u)\|_\op\le C|u|$ and $|(e^{it(x_r(\phi)-x_r(\phi-u))}-1)-(e^{itux_r'(\phi)}-1)|\le Ctu^2$, we obtain
+\[
+\Bigl|\|e^{itH(\phi)}-e^{itH(\phi-u)}\|_\HS^2 - \sum_{r=1}^p 4\sin^2\!\Bigl(\frac{tux_r'(\phi)}{2}\Bigr)\Bigr|
+\;\le\; C\bigl(tu^2\min(1,t|u|) + |u|\min(1,t|u|) + u^2\bigr).
+\]
+Dividing by $8\pi^2 t\cdot 4\sin^2(u/2)$ and integrating over $|u|<\delta=t^{-1/2}$ yields error $O(\delta + t^{-1}\log(t\delta) + \delta/t) = O(t^{-1/2})$, while the leading term (replacing $4\sin^2(u/2)$ by $u^2$ at error $O(\delta/t)$ and substituting $v=\frac{1}{2}tu|x_r'(\phi)|$) equals
+\begin{align*}
+\frac{1}{2\pi}\sum_{r=1}^p\int_{-\pi}^\pi\frac{|x_r'(\phi)|}{2\pi}\Bigl(\int_{|v|\le\frac{1}{2}\delta t|x_r'(\phi)|}\frac{\sin^2 v}{v^2}\,dv\Bigr)\,d\phi
+&= \frac{1}{2\pi}\sum_{r=1}^p\int_{-\pi}^\pi\frac{|x_r'(\phi)|}{2}\,d\phi + O\!\Bigl(\frac{1}{\delta t}\Bigr)\\
+&= \frac{|\Sigma|}{2\pi} + O(t^{-1/2}),
+\end{align*}
+using $\int_\R\frac{\sin^2 v}{v^2}\,dv=\pi$ and $\int_{|v|>R}\frac{\sin^2 v}{v^2}\,dv\le 2/R$.
+\end{itemize}
+Thus $|\Var^{\mathrm{per}}(t)/t - |\Sigma|/(2\pi)|\le C_1 t^{-1/2}$. Combining with the Duhamel bound~\eqref{eq:duhamel_R} averaged over $r\in[0,t]$ in~\eqref{eq:Fg_deriv} (at $g\equiv 1$, $s=0$, noting $|a_N^{(N)}-a_p^{\mathrm{per}}|\le\delta_N(1)$) proves~\eqref{eq:duhamel_rate}.
+
+For Part~(3), the order-sharpness ratio $2/\pi$ follows directly from~\eqref{eq:thm3_cov} at $p=1$ ($|\Sigma|=4a$) and~\eqref{eq:thm1}. For plateau attainment when $\mu$ is a Rajchman measure,~\eqref{eq:Vgt} at $g\equiv 1$ gives $\Var Z_N(t) = N - \sum_{j,k=0}^{N-1}|\langle e_j, U_t e_k\rangle|^2$ where $\langle e_j, U_t e_k\rangle = \int_\R e^{itx}p_j(x)p_k(x)\,d\mu(x)$. Fix $0\le j,k<N$ and $\varepsilon>0$. Choose $M_0>0$ so that $\int_{|x|>M_0}|p_j(x)p_k(x)|\,d\mu(x)<\varepsilon/4$, and pick a continuous cutoff $0\le\chi_0\le 1$ with $\chi_0=1$ on $[-M_0,M_0]$ and $\supp\chi_0\subset[-M_0-1,M_0+1]$; then $\int_\R|p_j p_k(1-\chi_0)|\,d\mu<\varepsilon/4$. Choose $L>M_0+1$ so that $(\sup_{|x|\le M_0+1}|p_j(x)p_k(x)|)\,\mu(|x|>L)<\varepsilon/4$. Since $p_j p_k\chi_0$ is continuous on $[-L,L]$ and vanishes at $\pm L$, Fej\'er's theorem yields a trigonometric polynomial $T(x)=\sum_{\ell=-K}^K c_\ell e^{i\pi\ell x/L}$ satisfying $\sup_{|x|\le L}|p_j(x)p_k(x)\chi_0(x)-T(x)|<\varepsilon/4$ and $\sup_{x\in\R}|T(x)|\le\sup_{|x|\le M_0+1}|p_j(x)p_k(x)|$. Consequently,
+\[
+\bigl|\langle e_j, U_t e_k\rangle\bigr| \;\le\; \frac{3\varepsilon}{4} + \sum_{\ell=-K}^K |c_\ell|\,\bigl|\hat{\mu}\bigl(t + \tfrac{\pi\ell}{L}\bigr)\bigr|;
+\]
+sending $|t|\to\infty$ using $\hat{\mu}(r)\to 0$ gives $\limsup_{|t|\to\infty}|\langle e_j, U_t e_k\rangle|\le 3\varepsilon/4<\varepsilon$. Since $\varepsilon>0$ is arbitrary, $\langle e_j, U_t e_k\rangle\to 0$ for all $0\le j,k<N$, hence $\lim_{|t|\to\infty}\Var Z_N(t)=N$.
+
+Finally, \cref{cor:finite_N_window} follows from the continuous mapping theorem in $C([0,D];\C)$ applied to the continuous functional $f\mapsto D^{-1}\int_0^D\varphi(s/D)|f(s)|^2\,ds$, together with Chebyshev's inequality and \cref{thm:window_cooling}(1).
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig14_duhamel_lightcone_error_rates.pdf}
+\caption{Quantitative Duhamel rate and Lieb--Robinson light cone (\cref{thm:quantitative}(2)). (a)~Finite-$N$ ramp error $|\Var Z_N(t)/t - |\Sigma|/(2\pi)|$ on an antisymmetrically drifting $2$-cut Jacobi ensemble ($N\in\{120,240,480\}$), exhibiting the initial $O(1/t)$ decay followed by finite-$N$ drift growth (achieving min error $9.57\times 10^{-5}$ at $N=480$; due to odd-symmetry cancellation of the linear drift around site $N$, the empirical drift growth beats the worst-case one-sided $O(t^2/N)$ bound of~\eqref{eq:duhamel_rate}). (b)~Exponential Lieb--Robinson light-cone tail $\|\mathbf{1}_{|m-N|>L}U_r e_N\|_2$ for $r\in\{10,20\}$, computed via $160$-digit \texttt{python-flint} ARB Taylor series: dropping to $3.80\times 10^{-39}$ at $L=65$ and $3.58\times 10^{-60}$ at $L=85$ for $r=10$ ($1.69\times 10^{-20}$ at $L=65$ and $3.32\times 10^{-35}$ at $L=85$ for $r=20$).}
+\label{fig:duhamel_lc}
+\end{figure}
+
+\begin{remark}[Closed-gap multi-cut case in \cref{thm:quantitative}(2)]\label{rem:closed_gap}
+The proof of~\eqref{eq:duhamel_rate} above assumes open spectral gaps ($\Delta_{\mathrm{gap}}>0$) between the $p$ bands of $J_{\mathrm{per}}$ (or $p=1$). In the nongeneric case where two bands touch at a closed gap, \cref{thm:multicut} still holds verbatim without gap assumptions, while the $O(t^{-1/2})$ term in~\eqref{eq:duhamel_rate} is replaced by $o(1)$.
+\end{remark}
+
+\section{Companion numerical certification}\label{sec:numerics}
+All theorems in Sections~\ref{sec:intro}--\ref{sec:cooling} are proved analytically, with the numerical isolation of the unique thermal crossover root $\beta_*\in[0.1753964214,\,0.1753964234]$ in \cref{thm:window_cooling}(2) carried out via $55$-digit ball arithmetic (\texttt{python-flint} ARB). The self-contained script \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} reproduces all nine verification modules, all fourteen vector PDF figures, and \texttt{data/\allowbreak verification\_\allowbreak summary.json}. \cref{tab:verification} summarizes the verified diagnostics.
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of independent numerical certifications and cross-checks (generated by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} with fixed seed $2026122622$).}
+\label{tab:verification}
+\small
+\begin{tabular}{@{}p{0.41\textwidth}p{0.53\textwidth}@{}}
+\toprule
+Verification module & Certified outcome \\
+\midrule
+$55$-digit ARB thermal laws \& reversal $\beta_*$ (\cref{cor:boltzmann_micro,thm:window_cooling}(2), \cref{fig:boltzmann,fig:cooling_reversal}) & Max ball radius $3.23\times 10^{-53}$; $\beta=0$ ratio $32/(3\pi^2)=1.080759$; certified unique crossover $\beta_*\in[0.1753964214,0.1753964234]$ \\
+Universal linear bound across $600$ random Jacobi matrices (\cref{thm:linear_bound}, \cref{fig:thm1}) & Max ratio $0.7123$ (unfiltered) and $0.4523$ (filtered), all strictly $\le 1$ \\
+GUE ramp-to-plateau \& two-time covariance (\cref{thm:gue_process}, \cref{fig:gue_transition,fig:gue_two_time}) & Max variance error $9.10\times 10^{-5}$ ($N=120$); two-time errors $(8.89\times 10^{-3},1.62\times 10^{-3},5.31\times 10^{-5})$; plateau pseudo-cov below double precision ($< 10^{-13}$) \\
+Finite-temperature Boltzmann \& microcanonical windows (\cref{cor:boltzmann_micro}, \cref{fig:boltzmann,fig:microcanonical}) & Boltzmann max error $4.06\times 10^{-3}$ ($\beta=1$, $N=90$); microcanonical max errors $1.27\times 10^{-4}$ ($E_0=0$), $6.86\times 10^{-5}$ ($E_0=1$), $9.01\times 10^{-5}$ ($E_0=1.5$) \\
+Multi-cut $p=2,3$ ramp phase independence \& beats (\cref{thm:multicut,cor:non_self_avg}(2), \cref{fig:multicut_p2,fig:multicut_p3,fig:multicut_boltz}) & $p=2$ even/odd $(0.2864,0.2866)$ vs.\ $0.2865$; $p=3$ beat err $8.33\times 10^{-3}$; $p=2$ thermal beat err $\le 0.0177$ \\
+Heisenberg projection \& Hellmann--Feynman current (\cref{lem:glauber_heisenberg,sec:multicut}, \cref{fig:heisenberg_hf}) & Projection complex error $2.63\times 10^{-3}$ ($c=1$, $N=180$); Hellmann--Feynman current error $7.87\times 10^{-9}$ ($p=2,3,4$) \\
+Exact $4$th cumulants \& $2500$-sample GUE MC (\cref{lem:det_cumulants}(2), \cref{cor:non_self_avg}(1), \cref{fig:cumulants,fig:exp_nonself}) & $|\kappa_4|/\kappa_2^2$ ($N=48$): $1.34\times 10^{-4}$ (ramp), $0.020833=1/48$ (plateau); KS($\Exp(1)$) $0.0127$ ($\beta=0$), $0.0115$ ($\beta=0.5$) \\
+Window cooling \& boxcar optimality (\cref{thm:window_cooling}(1), \cref{rem:boxcar}, \cref{fig:cooling_reversal,fig:boxcar_opt}) & Scaled factor at $D=40$: boxcar $0.974$ ($\to 1$), cosine $1.215$ ($\to\pi^2/8$), triangular $1.311$ ($\to 4/3$), Hann $1.473$ ($\to 3/2$) \\
+Lieb--Robinson light cone ($160$-digit ARB) \& Duhamel rate (\cref{thm:quantitative}(2), \cref{fig:duhamel_lc}) & Min drifting $2$-cut error $9.57\times 10^{-5}$ ($N=480$); light-cone tails $3.80\times 10^{-39}$ ($r=10,L=65$) and $1.69\times 10^{-20}$ ($r=20,L=65$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+The Hilbert-space and Jacobi-matrix framework developed above leaves four natural open problems:
+\begin{enumerate}
+\item \emph{Sharp constant under bounded-ratio monotonicity of Jacobi coefficients.} \cref{thm:sharp_constant} determines the sharp unrestricted universal constant $C_* = \kappa_* = \max_{x>0}(\sin^2 x)/x = 0.7246113537767\ldots$ across all self-adjoint Jacobi matrices (compare Fig.~\ref{fig:thm1}(a), where random ensembles reached $0.7123$). Even restricting to $b_n\equiv 0$ and monotone sequences $(a_n)$ of unbounded ratio does not lower the supremum below $\kappa_*$: for nonincreasing $a_n$, the near-two-level sequence $(a,\varepsilon,\varepsilon,\dots)$ at $N=1$ attains $\kappa_*$ as $\varepsilon\downarrow 0$; for nondecreasing $a_n$ at any $N\ge 1$, taking $a_1=\cdots=a_{N-1}=\delta$, $a_N=a_{N+1}=1$, and $a_n=R$ for $n\ge N+2$ yields $\Var Z_N(t)\to\sin^2 t$ as $\delta\downarrow 0$ and $R\to\infty$ (since the tail $m$-function scales as $O(R^{-1})$). Determining the sharp constant $\sup_{N,J,t>0}\Var Z_N(t)/(a_N t)$ under $b_n\equiv 0$ and monotone $a_n$ of \emph{bounded ratio} (for example the constant chain $a_n\equiv 1$, $b_n\equiv 0$, where numerical search reaches $\approx 0.678$ at $N=1$, $t\approx 1.15$, above the asymptotic slope $2/\pi\approx 0.6366$ but strictly below $\kappa_*$) remains open.
+\item \emph{Closed-gap multi-cut rates and soft-edge transitions.} Determine the sharp finite-$t$ error rate in \cref{thm:quantitative}(2) when two Floquet bands touch at a closed gap ($\Delta_{\mathrm{gap}}=0$), and extend the transition-regime functional limit of \cref{thm:gue_process} to general multi-cut invariant ensembles ($t_N/N\to c>0$) where distinct cuts saturate at distinct local onset times.
+\item \emph{Non-determinantal $\beta$-ensembles and Wigner matrices.} Extend the filtered, thermal, and microcanonical functional Gaussian process limit across all regimes $c\in[0,\infty]$ beyond determinantal ensembles (\leavevmode\phantomsection\label{nt:dysonbeta}$\beta=2$) to general $\beta$-ensembles ($\beta>0$) and non-invariant Wigner matrices, where the rank-$2$ Jacobi projection representation is unavailable.
+\item \emph{Windowed SFF smoothing for interacting many-body quantum systems.} Determine whether the $1/D$ cooling law, flat boxcar $L^2$ optimality, and finite-temperature plateau-vs.-ramp noise reversal persist for chaotic many-body Hamiltonians (such as SYK and kicked spin chains) whose spectral density has non-semicircular edges and non-universal Thouless times.
+\end{enumerate}
+
+\section*{Code and data availability}
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained verification and fourteen-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/filtered-sff-multicut-ramp-plateau}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external datasets are used.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Initial problem notes for the unfiltered one-cut SFF variance bound were drafted in Math Brain by a Codex agent (OpenAI, \texttt{gpt-6.3-astra}, 24 December 2026). A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 26 December 2026) developed and drafted the extended filtered, finite-temperature, Glauber--Heisenberg, multi-cut Floquet--Bloch, window-cooling, and quantitative light-cone proofs, checked the $21$ external bibliographic records via live arXiv and Crossref queries (alongside Reed--Simon and the $3$ Math Brain and Brain Framework references), implemented and ran the self-contained $55$-digit and $160$-digit ARB and fourteen-figure verification script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. These proofs build on prior work of Br\'ezin, Hikami, Prange, Diaconis, Shahshahani, Deift, Kriecherbauer, McLaughlin, Venakides, Zhou, Kuijlaars, Bonnet, David, Eynard, Neretin, Soshnikov, Simon, Antezana, Larotonda, Varela, Breuer, Duits, Lambert, Cotler, Gur-Ari, Hanada, Polchinski, Saad, Shenker, Stanford, Hunter-Jones, Liu, Yoshida, Hardy, Okuyama, Forrester, Cipolloni, Erd\H{o}s, and Schr\"oder. Six Claude sessions (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 26 December 2026) also took part: four audited proofs, code, figures, and references of earlier drafts, and among them supplied the power-series strategy for the uniqueness of $\beta_*$ and the two-level lower bound; one proved \cref{thm:sharp_constant} and the monotone-coefficient constructions in Open Problem~1; and one refereed \cref{thm:sharp_constant} and identified its relation to~\cite{Neretin01,AntezanaLarotondaVarela11,Hardy18}. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AntezanaLarotondaVarela11} J.~Antezana, G.~Larotonda, and A.~Varela, Optimal paths for symmetric actions in the unitary group, 2011, \texttt{arXiv:1107.2439}.
+
+\bibitem{BonnetDavidEynard00} G.~Bonnet, F.~David, and B.~Eynard, Breakdown of universality in multi-cut matrix models, \emph{J.\ Phys.\ A} \textbf{33} (2000), 6739--6768, doi:10.1088/0305-4470/33/38/307, \texttt{arXiv:cond-mat/0003324}.
+
+\bibitem{BreuerDuits14} J.~Breuer and M.~Duits, The Nevai condition and a local law of large numbers for orthogonal polynomial ensembles, \emph{Adv.\ Math.} \textbf{265} (2014), 441--484, doi:10.1016/j.aim.2014.07.026, \texttt{arXiv:1301.2061v2}.
+
+\bibitem{BreuerDuits15} J.~Breuer and M.~Duits, Universality of mesoscopic fluctuations for orthogonal polynomial ensembles, \emph{Commun.\ Math.\ Phys.} \textbf{342} (2016), 491--531, doi:10.1007/s00220-015-2514-6, \texttt{arXiv:1411.5205}.
+
+\bibitem{BreuerDuits17} J.~Breuer and M.~Duits, Central limit theorems for biorthogonal ensembles and asymptotics of recurrence coefficients, \emph{J.\ Amer.\ Math.\ Soc.} \textbf{30} (2017), 27--66, doi:10.1090/jams/854, \texttt{arXiv:1309.6224v2}.
+
+\bibitem{BrezinHikami97} E.~Br\'ezin and S.~Hikami, Spectral form factor in a random matrix theory, \emph{Phys.\ Rev.\ E} (1997), doi:10.1103/PhysRevE.55.4067, \texttt{arXiv:cond-mat/9608116v1}.
+
+\bibitem{CipolloniErdosSchroder23} G.~Cipolloni, L.~Erd\H{o}s, and D.~Schr\"oder, On the spectral form factor for random matrices, \emph{Commun.\ Math.\ Phys.} (2023), doi:10.1007/s00220-023-04692-y, \texttt{arXiv:2109.06712v2}.
+
+\bibitem{Cotler17} J.~S.~Cotler, G.~Gur-Ari, M.~Hanada, J.~Polchinski, P.~Saad, S.~H.~Shenker, D.~Stanford, A.~Streicher, and M.~Tezuka, Black holes and random matrices, \emph{J.\ High Energy Phys.} \textbf{05} (2017), 118, doi:10.1007/JHEP05(2017)118, \texttt{arXiv:1611.04650}.
+
+\bibitem{CotlerHunterJonesLiuYoshida17} J.~Cotler, N.~Hunter-Jones, J.~Liu, and B.~Yoshida, Chaos, complexity, and random matrices, \emph{J.\ High Energy Phys.} \textbf{1711} (2017), 048, doi:10.1007/JHEP11(2017)048, \texttt{arXiv:1706.05400v2}.
+
+\bibitem{DeiftKriecherbauerMcLaughlinVenakidesZhou99} P.~Deift, T.~Kriecherbauer, K.~T.-R.~McLaughlin, S.~Venakides, and X.~Zhou, Strong asymptotics of orthogonal polynomials with respect to exponential weights, \emph{Commun.\ Pure Appl.\ Math.} \textbf{52} (1999), 1491--1552, doi:10.1002/(SICI)1097-0312(199912)52:12$<$1491::AID-CPA2$>$3.0.CO;2-\#.
+
+\bibitem{DiaconisShahshahani94} P.~Diaconis and M.~Shahshahani, On the eigenvalues of random matrices, \emph{J.\ Appl.\ Probab.} \textbf{31} (1994), 49--62, doi:10.2307/3214948.
+
+\bibitem{Forrester21} P.~J.~Forrester, Differential identities for the structure function of some random matrix ensembles, \emph{J.\ Stat.\ Phys.} (2021), doi:10.1007/s10955-021-02767-5, \texttt{arXiv:2006.00668v2}.
+
+\bibitem{Hardy18} A.~Hardy, Polynomial ensembles and recurrence coefficients, \emph{Constr.\ Approx.} \textbf{48} (2018), 137--162, doi:10.1007/s00365-017-9413-3, \texttt{arXiv:1709.01287}.
+
+\bibitem{KuijlaarsMcLaughlin00} A.~B.~J.~Kuijlaars and K.~T.-R.~McLaughlin, Generic behavior of the density of states in random matrix theory and equilibrium problems in the presence of real analytic external fields, \emph{Commun.\ Pure Appl.\ Math.} \textbf{53} (2000), 736--785, doi:10.1002/(SICI)1097-0312(200006)53:6$<$736::AID-CPA2$>$3.0.CO;2-5.
+
+\bibitem{Lambert15} G.~Lambert, Mesoscopic fluctuations for unitary invariant ensembles, 2015, \texttt{arXiv:1510.03641}.
+
+\bibitem{Neretin01} Yu.~A.~Neretin, On Jordan angles and the triangle inequality in Grassmann manifolds, \emph{Geom.\ Dedicata} \textbf{86} (2001), 81--91, doi:10.1023/A:1011974705094, \texttt{arXiv:math/0005059}.
+
+\bibitem{Okuyama19} K.~Okuyama, Spectral form factor and semi-circle law in the time direction, \emph{J.\ High Energy Phys.} (2019), doi:10.1007/JHEP02(2019)161, \texttt{arXiv:1811.09988v2}.
+
+\bibitem{Prange97} R.~E.~Prange, The spectral form factor is not self-averaging, \emph{Phys.\ Rev.\ Lett.} (1997), doi:10.1103/PhysRevLett.78.2280, \texttt{arXiv:chao-dyn/9606010v1}.
+
+\bibitem{ReedSimon80} M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics, Vol.~I: Functional Analysis}, revised and enlarged ed., Academic Press, New York, 1980, ISBN 978-0-12-585050-6.
+
+\bibitem{SaadShenkerStanford18} P.~Saad, S.~H.~Shenker, and D.~Stanford, A semiclassical ramp in SYK and in gravity, 2018, \texttt{arXiv:1806.06840v2}.
+
+\bibitem{Simon11} B.~Simon, \emph{Szeg\H{o}'s Theorem and Its Descendants: Spectral Theory for $L^2$ Perturbations of Orthogonal Polynomials}, Princeton University Press, 2010, doi:10.2307/j.ctt7t9sg.
+
+\bibitem{Soshnikov02} A.~Soshnikov, Gaussian limit for determinantal random point fields, \emph{Ann.\ Probab.} \textbf{30} (2002), 171--187, doi:10.1214/aop/1020107764, \texttt{arXiv:math/0006037v3}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.11\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$N$ & Number of particles or matrix dimension & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$H$ & Random-matrix or quantum Hamiltonian & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$g$ & Spectral filter function on $\R$ & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$\lambda_j$ & $j$-th eigenvalue or particle position & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$t$ & Real time parameter & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$\beta$ & Inverse temperature parameter in $\R$ & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$\Tr$ & Operator or matrix trace & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$Z_N(g;t)$ & Filtered spectral form factor $\Tr(g(H)e^{itH})$ & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$Z_N(\beta,t)$ & Finite-temperature Boltzmann partition function $\Tr(e^{(-\beta+it)H})$ & \cref{sec:intro} & \hyperref[eq:ZNg]{Eq.~(\ref*{eq:ZNg})} \\[4pt]
+$\mu$ & Probability orthogonality measure on $\R$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$p_n$ & $n$-th orthonormal polynomial in $L^2(\R,\mu)$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$K_N(x,y)$ & Rank-$N$ Christoffel--Darboux correlation kernel & \cref{sec:intro} & \hyperref[eq:ope_density]{Eq.~(\ref*{eq:ope_density})} \\[4pt]
+$\N_0$ & Nonnegative integers $\{0,1,2,\dots\}$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$e_n$ & Canonical basis vector of $\ell^2(\N_0)$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$\mathcal{U}$ & Unitary polynomial map $\ell^2(\N_0)\to L^2(\R,\mu)$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$J$ & Real symmetric tridiagonal Jacobi matrix & \cref{sec:intro} & \hyperref[eq:jacobi]{Eq.~(\ref*{eq:jacobi})} \\[4pt]
+$a_n$ & Positive off-diagonal Jacobi recurrence coefficient ($a_0=0$) & \cref{sec:intro} & \hyperref[eq:jacobi]{Eq.~(\ref*{eq:jacobi})} \\[4pt]
+$b_n$ & Real diagonal Jacobi recurrence coefficient & \cref{sec:intro} & \hyperref[eq:jacobi]{Eq.~(\ref*{eq:jacobi})} \\[4pt]
+$\mathcal{D}_0$ & Finitely supported polynomial core $\operatorname{span}\{e_n\}$ & \cref{sec:intro} & \hyperref[nt:ope]{Def., p.~\pageref*{nt:ope}} \\[4pt]
+$P_N$ & Orthogonal projection onto $\operatorname{span}\{e_0,\dots,e_{N-1}\}$ & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$Q_N$ & Complementary projection $I-P_N$ & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$U_t$ & Unitary Jacobi time-evolution group $e^{itJ}$ & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$R_t$ & Heisenberg-evolved projection $U_{-t}P_N U_t$ & \cref{sec:intro} & \hyperref[eq:Rt]{Eq.~(\ref*{eq:Rt})} \\[4pt]
+$X_f$ & Linear eigenvalue statistic associated with test function $f$ & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$g_t$ & Time-modulated filter $g(x)e^{itx}$ & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$H_N$ & $N\times N$ GUE random Hermitian matrix & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$\mu_N$ & GUE Gaussian reference probability measure & \cref{sec:intro} & \hyperref[nt:PNQN]{Def., p.~\pageref*{nt:PNQN}} \\[4pt]
+$\rho(x)$ & Wigner semicircle density on $[-2,2]$ & \cref{sec:intro} & \hyperref[eq:semicircle]{Eq.~(\ref*{eq:semicircle})} \\[4pt]
+$\Gamma_N(g)$ & Rank-$2$ Gram determinant factor at the cut $(e_{N-1},e_N)$ & \cref{sec:intro} & \hyperref[eq:Dg]{Eq.~(\ref*{eq:Dg})} \\[4pt]
+$t_N$ & Growing reference time sequence & \cref{sec:intro} & \hyperref[eq:alphaN]{Eq.~(\ref*{eq:alphaN})} \\[4pt]
+$c$ & Asymptotic rescaled time ratio $\lim t_N/N\in[0,\infty]$ & \cref{sec:intro} & \hyperref[eq:alphaN]{Eq.~(\ref*{eq:alphaN})} \\[4pt]
+$\alpha_N$ & Variance normalization scale ($t_N$ for $c=0$, $N$ for $c>0$) & \cref{sec:intro} & \hyperref[eq:alphaN]{Eq.~(\ref*{eq:alphaN})} \\[4pt]
+$G_N(g;s)$ & Centered rescaled filtered SFF process at lag $s$ & \cref{sec:intro} & \hyperref[eq:alphaN]{Eq.~(\ref*{eq:alphaN})} \\[4pt]
+$\nu_{c,g}$ & Limiting GUE spectral covariance measure on $[-2,2]$ & \cref{sec:intro} & \hyperref[eq:nucg]{Eq.~(\ref*{eq:nucg})} \\[4pt]
+$\hat{\nu}_{c,g}(s)$ & Fourier transform of $\nu_{c,g}$ at lag $s$ & \cref{sec:intro} & \hyperref[eq:nucg]{Eq.~(\ref*{eq:nucg})} \\[4pt]
+$S$ & Half-width of compact time-lag interval $[-S,S]$ & \cref{sec:intro} & \hyperref[nt:Swidth]{Def., p.~\pageref*{nt:Swidth}} \\[4pt]
+$s$ & Real time-lag coordinate in $[-S,S]$ & \cref{sec:intro} & \hyperref[nt:slag]{Def., p.~\pageref*{nt:slag}} \\[4pt]
+$G_{c,g}$ & Limiting stationary circular complex Gaussian process & \cref{sec:intro} & \hyperref[nt:Gcg]{Def., p.~\pageref*{nt:Gcg}} \\[4pt]
+$D_{c,g}(s)$ & Semicircle derivative slope law $\partial_c\hat{\nu}_{c,g}(s)$ & \cref{sec:intro} & \hyperref[eq:Dc_law]{Eq.~(\ref*{eq:Dc_law})} \\[4pt]
+$g_\beta$ & Uncut Boltzmann thermal filter $e^{-\beta x}$ & \cref{sec:intro} & \hyperref[cor:boltzmann_micro]{Cor.~\ref*{cor:boltzmann_micro}} \\[4pt]
+$I_1$ & Modified Bessel function of the first kind of order $1$ & \cref{sec:intro} & \hyperref[eq:boltz_slope_plat]{Eq.~(\ref*{eq:boltz_slope_plat})} \\[4pt]
+$g_{E_0,\sigma}$ & Microcanonical Gaussian window centered at $E_0$ of width $\sigma$ & \cref{sec:intro} & \hyperref[cor:boltzmann_micro]{Cor.~\ref*{cor:boltzmann_micro}} \\[4pt]
+$c_{\mathrm{loc}}(E_0)$ & Local energy-dependent plateau onset at energy $E_0$ & \cref{sec:intro} & \hyperref[cor:boltzmann_micro]{Cor.~\ref*{cor:boltzmann_micro}} \\[4pt]
+$p$ & Integer period of asymptotically periodic Jacobi coefficients & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$a_n^{\mathrm{per}}$ & $p$-periodic off-diagonal Jacobi sequence on $\Z$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$b_n^{\mathrm{per}}$ & $p$-periodic diagonal Jacobi sequence on $\Z$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$J_{\mathrm{per}}$ & Two-sided $p$-periodic Jacobi operator on $\ell^2(\Z)$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$H(\phi)$ & $p\times p$ Hermitian Floquet--Bloch matrix at quasimomentum $\phi$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$x_r(\phi)$ & $r$-th Floquet--Bloch band eigenvalue branch & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$I_r$ & $r$-th essential spectral band interval $[\alpha_r,\beta_r]$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$\alpha_r$ & Lower endpoint of $r$-th essential band $I_r$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$\beta_r$ & Upper endpoint of $r$-th essential band $I_r$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$\Sigma$ & Essential spectrum of $J_{\mathrm{per}}$ (union of bands $I_r$) & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$|\Sigma|$ & Total Lebesgue bandwidth of $\Sigma$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$J^{(N)}$ & $N$-dependent finite-ensemble Jacobi matrix & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$\delta_N(R)$ & Near-cut periodic deviation within radius $R$ of site $N$ & \cref{sec:intro} & \hyperref[eq:deltaNR]{Eq.~(\ref*{eq:deltaNR})} \\[4pt]
+$M_J$ & Uniform operator-norm bound $\sup_N\|J^{(N)}\|_\op$ & \cref{sec:intro} & \hyperref[nt:pperiodic]{Def., p.~\pageref*{nt:pperiodic}} \\[4pt]
+$c_0$ & Small linear-regime ratio constant $c_0(M_J) > 0$ & \cref{sec:intro} & \hyperref[nt:c0]{Def., p.~\pageref*{nt:c0}} \\[4pt]
+$C_{\mathrm{LR}}$ & Lieb--Robinson light-cone speed constant $8eM_J$ & \cref{sec:intro} & \hyperref[thm:multicut]{Thm.~\ref*{thm:multicut}} \\[4pt]
+$G_{\Sigma,g}$ & Multi-cut limiting stationary circular Gaussian process & \cref{sec:intro} & \hyperref[thm:multicut]{Thm.~\ref*{thm:multicut}} \\[4pt]
+$\hat{\nu}_{\Sigma,g}(s)$ & Multi-cut inter-band beat covariance at lag $s$ & \cref{sec:intro} & \hyperref[eq:thm3_cov]{Eq.~(\ref*{eq:thm3_cov})} \\[4pt]
+$\Exp(1)$ & Unit-mean exponential probability distribution & \cref{sec:intro} & \hyperref[eq:exp1]{Eq.~(\ref*{eq:exp1})} \\[4pt]
+$M_\nu$ & Total limiting spectral mass $\hat{\nu}(0)$ & \cref{sec:intro} & \hyperref[nt:Mnu]{Def., p.~\pageref*{nt:Mnu}} \\[4pt]
+$G(\cdot)$ & Stationary circular complex Gaussian process & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$\phi_\nu$ & Spectral density of $G(\cdot)$ on $\R$ & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$\varphi$ & Nonnegative $L^2([0,1])$ window probability kernel & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$D$ & Time-averaging window length & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$\bar{S}_D(\varphi)$ & Limiting time-windowed SFF over $[0,D]$ & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$\RV(\varphi;D)$ & Relative variance of $\bar{S}_D(\varphi)$ & \cref{sec:intro} & \hyperref[eq:SD_RV]{Eq.~(\ref*{eq:SD_RV})} \\[4pt]
+$\beta_*$ & Unique thermal plateau-vs.-ramp noise reversal point & \cref{sec:intro} & \hyperref[nt:betastar]{Def., p.~\pageref*{nt:betastar}} \\[4pt]
+$\kappa_m$ & $m$-th joint cumulant of linear statistics & \cref{sec:intro} & \hyperref[eq:cum_decay]{Eq.~(\ref*{eq:cum_decay})} \\[4pt]
+$M_0$ & Uniform supremum bound $\max_r \|f_r\|_\infty$ & \cref{sec:intro} & \hyperref[nt:M0Cm]{Def., p.~\pageref*{nt:M0Cm}} \\[4pt]
+$C_m$ & Universal combinatorial constant in $m$-th cumulant bound & \cref{sec:intro} & \hyperref[eq:cum_decay]{Eq.~(\ref*{eq:cum_decay})} \\[4pt]
+$L$ & Spatial distance cutoff in Lieb--Robinson light-cone bound & \cref{sec:intro} & \hyperref[nt:Lcut]{Def., p.~\pageref*{nt:Lcut}} \\[4pt]
+$\Delta_{\mathrm{gap}}$ & Minimum open spectral gap between adjacent Floquet bands & \cref{sec:intro} & \hyperref[nt:Dgap]{Def., p.~\pageref*{nt:Dgap}} \\[4pt]
+$C_1$ & Periodic Douglas-integral rate constant in~\eqref{eq:duhamel_rate} & \cref{sec:intro} & \hyperref[nt:C123]{Def., p.~\pageref*{nt:C123}} \\[4pt]
+$C_2$ & Near-cut Duhamel deviation constant in~\eqref{eq:duhamel_rate} & \cref{sec:intro} & \hyperref[nt:C123]{Def., p.~\pageref*{nt:C123}} \\[4pt]
+$C_3$ & Exponential light-cone tail prefactor in~\eqref{eq:duhamel_rate} & \cref{sec:intro} & \hyperref[nt:C123]{Def., p.~\pageref*{nt:C123}} \\[4pt]
+$c_{\mathrm{LR}}$ & Exponential light-cone decay rate in~\eqref{eq:duhamel_rate} & \cref{sec:intro} & \hyperref[nt:C123]{Def., p.~\pageref*{nt:C123}} \\[4pt]
+$\hat{\mu}(t)$ & Fourier transform of orthogonality measure $\mu$ & \cref{sec:intro} & \hyperref[nt:hatmu]{Def., p.~\pageref*{nt:hatmu}} \\[4pt]
+$\bar{S}_{N,D}(\varphi)$ & Finite-$N$ time-windowed connected SFF & \cref{sec:intro} & \hyperref[cor:finite_N_window]{Cor.~\ref*{cor:finite_N_window}} \\[4pt]
+$\|\cdot\|_\op$ & Bounded operator norm on Hilbert space & \cref{sec:linear_bound} & \hyperref[lem:det_cumulants]{Lem.~\ref*{lem:det_cumulants}} \\[4pt]
+$\|\cdot\|_\HS$ & Hilbert--Schmidt norm & \cref{sec:linear_bound} & \hyperref[lem:det_cumulants]{Lem.~\ref*{lem:det_cumulants}} \\[4pt]
+$\|\cdot\|_1$ & Trace norm of a trace-class operator & \cref{sec:linear_bound} & \hyperref[nt:trnorm]{Def., p.~\pageref*{nt:trnorm}} \\[4pt]
+$A(\lambda)$ & Cumulant generating linear combination of test operators & \cref{sec:linear_bound} & \hyperref[eq:cgf_diff]{Eq.~(\ref*{eq:cgf_diff})} \\[4pt]
+$V_g(t)$ & Connected filtered SFF variance $\Var Z_N(g;t)$ & \cref{sec:linear_bound} & \hyperref[eq:Vgt]{Eq.~(\ref*{eq:Vgt})} \\[4pt]
+$T_g$ & Rank-$2$ filtered cut commutator $g(J)[J,P_N]g(J)^*$ & \cref{sec:linear_bound} & \hyperref[eq:Vg_duhamel]{Eq.~(\ref*{eq:Vg_duhamel})} \\[4pt]
+$u$ & Filtered cut vector $g(J)e_N$ & \cref{sec:linear_bound} & \hyperref[eq:Vg_duhamel]{Eq.~(\ref*{eq:Vg_duhamel})} \\[4pt]
+$v$ & Filtered cut vector $g(J)e_{N-1}$ & \cref{sec:linear_bound} & \hyperref[eq:Vg_duhamel]{Eq.~(\ref*{eq:Vg_duhamel})} \\[4pt]
+$\mathcal{E}_N$ & $N$-dimensional subspace $\operatorname{span}\{e_0,\dots,e_{N-1}\}$ & \cref{sec:linear_bound} & \hyperref[nt:calEN]{Def., p.~\pageref*{nt:calEN}} \\[4pt]
+$\theta_j$ & $j$-th principal (Jordan) angle between $\mathcal{E}_N$ and $U_t\mathcal{E}_N$ & \cref{sec:linear_bound} & \hyperref[nt:thetaj]{Def., p.~\pageref*{nt:thetaj}} \\[4pt]
+$\kappa_*$ & Sharp universal constant $\max_{x>0}(\sin^2 x)/x$ & \cref{sec:linear_bound} & \hyperref[nt:kappastar]{Def., p.~\pageref*{nt:kappastar}} \\[4pt]
+$x_*$ & Unique root of $\tan x = 2x$ in $(0,\pi/2)$ & \cref{sec:linear_bound} & \hyperref[nt:xstar]{Def., p.~\pageref*{nt:xstar}} \\[4pt]
+$\Psi_N(x)$ & Optimal angular variance envelope at angle budget $x$ & \cref{sec:linear_bound} & \hyperref[nt:PsiN]{Def., p.~\pageref*{nt:PsiN}} \\[4pt]
+$C_*$ & Universal supremum $\sup_{N,J,t>0}\Var Z_N(t)/(a_N t)$ & \cref{sec:linear_bound} & \hyperref[nt:Cstar]{Def., p.~\pageref*{nt:Cstar}} \\[4pt]
+$d_1$ & Grassmannian $\ell^1$ principal-angle geodesic metric & \cref{sec:linear_bound} & \hyperref[nt:d1ang]{Def., p.~\pageref*{nt:d1ang}} \\[4pt]
+$J_0$ & Decoupled two-level Jacobi block at the cut $(e_{N-1},e_N)$ & \cref{sec:linear_bound} & \hyperref[nt:J0]{Def., p.~\pageref*{nt:J0}} \\[4pt]
+$a$ & Harmonic-oscillator lowering operator & \cref{sec:gue} & \hyperref[nt:Nop]{Def., p.~\pageref*{nt:Nop}} \\[4pt]
+$a^\dagger$ & Harmonic-oscillator raising operator & \cref{sec:gue} & \hyperref[nt:Nop]{Def., p.~\pageref*{nt:Nop}} \\[4pt]
+$N_\op$ & Harmonic-oscillator number operator $a^\dagger a$ & \cref{sec:gue} & \hyperref[nt:Nop]{Def., p.~\pageref*{nt:Nop}} \\[4pt]
+$P_{\mathrm{mom}}$ & Harmonic-oscillator momentum operator $i(a^\dagger-a)$ & \cref{sec:gue} & \hyperref[nt:Nop]{Def., p.~\pageref*{nt:Nop}} \\[4pt]
+$S_N$ & Shift isometry $\ell^2(\Z_{\ge -N})\to\ell^2(\N_0)$ centering site $N$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$\delta_k$ & Canonical basis vector of $\ell^2(\Z)$ at index $k$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$S_{\mathrm{sh}}$ & Right shift operator on $\ell^2(\Z)$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$\mathcal{F}$ & Discrete Fourier unitary $\ell^2(\Z)\to L^2(\T,\frac{d\theta}{2\pi})$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$\T$ & One-dimensional torus $[-\pi,\pi]$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$J_{\mathrm{free}}$ & Free discrete Laplacian $S_{\mathrm{sh}}+S_{\mathrm{sh}}^*$ on $\ell^2(\Z)$ & \cref{sec:gue} & \hyperref[nt:SNshift]{Def., p.~\pageref*{nt:SNshift}} \\[4pt]
+$\Pi_c$ & Limiting GUE Heisenberg projection for $c\in[0,\infty)$ & \cref{sec:gue} & \hyperref[eq:Pic]{Eq.~(\ref*{eq:Pic})} \\[4pt]
+$\Pi_\infty$ & Limiting GUE Heisenberg projection $0$ at $c=\infty$ & \cref{sec:gue} & \hyperref[eq:Pic]{Eq.~(\ref*{eq:Pic})} \\[4pt]
+$\gamma_N$ & Rescaling sequence in strong resolvent proof & \cref{sec:gue} & \hyperref[lem:glauber_heisenberg]{Lem.~\ref*{lem:glauber_heisenberg}} \\[4pt]
+$D_\Z$ & Finitely supported core $\operatorname{span}\{\delta_k:k\in\Z\}$ & \cref{sec:gue} & \hyperref[lem:glauber_heisenberg]{Lem.~\ref*{lem:glauber_heisenberg}} \\[4pt]
+$\kappa$ & Subsequential ratio limit $\lim \tau_N / N\in[0,\infty]$ & \cref{sec:gue} & \hyperref[nt:kaplim]{Def., p.~\pageref*{nt:kaplim}} \\[4pt]
+$d$ & Degree of polynomial test filter $g$ & \cref{sec:gue} & \hyperref[nt:degd]{Def., p.~\pageref*{nt:degd}} \\[4pt]
+$F_g(t;s)$ & Exact two-time covariance $\Cov(Z_N(g;t+s),Z_N(g;t))$ & \cref{sec:gue} & \hyperref[eq:Fg_deriv]{Eq.~(\ref*{eq:Fg_deriv})} \\[4pt]
+$\Phi(r)$ & Pseudo-covariance Duhamel interpolation function & \cref{sec:gue} & \hyperref[nt:Phir]{Def., p.~\pageref*{nt:Phir}} \\[4pt]
+$t_1$ & Shifted reference time $t_N+s_1$ & \cref{sec:gue} & \hyperref[nt:Phir]{Def., p.~\pageref*{nt:Phir}} \\[4pt]
+$t_2$ & Shifted reference time $t_N+s_2$ & \cref{sec:gue} & \hyperref[nt:Phir]{Def., p.~\pageref*{nt:Phir}} \\[4pt]
+$\delta_0$ & Smooth cutoff margin $\min(\delta,1)$ ($c=0$) or $1$ ($c>0$) & \cref{sec:gue} & \hyperref[eq:gue_norm_tail]{Eq.~(\ref*{eq:gue_norm_tail})} \\[4pt]
+$h_1$ & Smoothly truncated filter remainder $\chi(g-q)$ & \cref{sec:gue} & \hyperref[eq:H2_var]{Eq.~(\ref*{eq:H2_var})} \\[4pt]
+$h_2$ & Exterior tail filter remainder $(1-\chi)(g-q)$ & \cref{sec:gue} & \hyperref[eq:H2_var]{Eq.~(\ref*{eq:H2_var})} \\[4pt]
+$E_N$ & High-probability GUE norm-bounded event & \cref{sec:gue} & \hyperref[nt:EN]{Def., p.~\pageref*{nt:EN}} \\[4pt]
+$g_{\beta,\chi}$ & Smoothly truncated Boltzmann filter $\chi(x)e^{-\beta x}$ & \cref{sec:gue} & \hyperref[nt:EN]{Def., p.~\pageref*{nt:EN}} \\[4pt]
+$\mathcal{U}_{\mathrm{FB}}$ & Floquet--Bloch unitary onto $L^2(\T;\C^p)$ & \cref{sec:multicut} & \hyperref[nt:floquet]{Def., p.~\pageref*{nt:floquet}} \\[4pt]
+$q$ & Intracell coordinate index in $\{0,\dots,p-1\}$ & \cref{sec:multicut} & \hyperref[nt:floquet]{Def., p.~\pageref*{nt:floquet}} \\[4pt]
+$\mathbf{e}_q$ & Canonical basis vector of $\C^p$ ($0\le q<p$) & \cref{sec:multicut} & \hyperref[eq:dH_dphi]{Eq.~(\ref*{eq:dH_dphi})} \\[4pt]
+$\psi_r(\phi)$ & Normalized eigenvector of $H(\phi)$ for band $x_r(\phi)$ & \cref{sec:multicut} & \hyperref[eq:hellmann_feynman]{Eq.~(\ref*{eq:hellmann_feynman})} \\[4pt]
+$M_{\mathrm{cell}}$ & Unit-cell position operator on $\ell^2(\Z)$ & \cref{sec:multicut} & \hyperref[nt:Mcell]{Def., p.~\pageref*{nt:Mcell}} \\[4pt]
+$P_{\mathrm{cell}}$ & Left-half-line cell projection $\1_{(-\infty,0)}(M_{\mathrm{cell}})$ & \cref{sec:multicut} & \hyperref[eq:Rper_sot]{Eq.~(\ref*{eq:Rper_sot})} \\[4pt]
+$U_t^{\mathrm{per}}$ & Periodic unitary evolution $e^{itJ_{\mathrm{per}}}$ & \cref{sec:multicut} & \hyperref[eq:Rper_sot]{Eq.~(\ref*{eq:Rper_sot})} \\[4pt]
+$R_t^{\mathrm{per}}$ & Periodic Heisenberg projection $U_{-t}^{\mathrm{per}}P_{\mathrm{cell}}U_t^{\mathrm{per}}$ & \cref{sec:multicut} & \hyperref[eq:Rper_sot]{Eq.~(\ref*{eq:Rper_sot})} \\[4pt]
+$\Pi_+$ & Limiting right-moving Floquet band projection & \cref{sec:multicut} & \hyperref[eq:Rper_sot]{Eq.~(\ref*{eq:Rper_sot})} \\[4pt]
+$A_t$ & Rescaled Floquet cell-position operator in~\cref{thm:multicut} & \cref{sec:multicut} & \hyperref[nt:At]{Def., p.~\pageref*{nt:At}} \\[4pt]
+$\mathcal{D}$ & Smooth $\C^p$-valued functions supported away from $\{0,\pm\pi\}$ & \cref{sec:multicut} & \hyperref[nt:calD]{Def., p.~\pageref*{nt:calD}} \\[4pt]
+$L_r$ & Ballistic light-cone cutoff radius at time $r$ & \cref{sec:multicut} & \hyperref[eq:duhamel_U]{Eq.~(\ref*{eq:duhamel_U})} \\[4pt]
+$\Phi_\varphi$ & Autocorrelation of window probability kernel $\varphi$ & \cref{sec:cooling} & \hyperref[eq:D_var_exact]{Eq.~(\ref*{eq:D_var_exact})} \\[4pt]
+$f_{\mathrm{rev}}(\beta)$ & Thermal ramp-minus-plateau relative variance difference & \cref{sec:cooling} & \hyperref[nt:frev]{Def., p.~\pageref*{nt:frev}} \\[4pt]
+$F(x)$ & Numerator power series $\pi^2 A(x)-B(x)$ at $x=4\beta$ & \cref{sec:cooling} & \hyperref[nt:frev]{Def., p.~\pageref*{nt:frev}} \\[4pt]
+$w_n$ & Central binomial probability ($2n$ choose $n$ divided by $4^n$) & \cref{sec:cooling} & \hyperref[nt:frev]{Def., p.~\pageref*{nt:frev}} \\[4pt]
+$B_t(m)$ & $m$-cell $p\times p$ periodic propagation block & \cref{sec:cooling} & \hyperref[eq:exact_per_var]{Eq.~(\ref*{eq:exact_per_var})} \\[4pt]
+$\Var^{\mathrm{per}}(t)$ & Exact periodic single-cut SFF variance & \cref{sec:cooling} & \hyperref[eq:exact_per_var]{Eq.~(\ref*{eq:exact_per_var})} \\[4pt]
+$P_r(\phi)$ & Rank-$1$ spectral projection onto $\psi_r(\phi)$ & \cref{sec:cooling} & \hyperref[nt:Prphi]{Def., p.~\pageref*{nt:Prphi}} \\[4pt]
+$\beta$ (Dyson index) & Log-gas inverse-temperature parameter ($\beta=2$ for GUE) & \cref{sec:open} & \hyperref[nt:dysonbeta]{Def., p.~\pageref*{nt:dysonbeta}} \\
+\end{longtable}
+}
+
+\end{document}
