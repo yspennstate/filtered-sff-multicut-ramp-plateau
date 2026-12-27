@@ -1,7 +1,7 @@
 # Filtered, Finite-Temperature, and Multi-Cut Spectral Form Factors on the Ramp and Plateau for Orthogonal Polynomial Ensembles
 
 **Author:** Yitzchak Shmalo
-**Zenodo DOI:** (prereserved upon final release approval)
+**Zenodo DOI:** [10.5281/zenodo.25668610](https://doi.org/10.5281/zenodo.25668610)
 
 ## Summary of Main Results
 
